@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { INFO_LINKS } from "@/lib/site";
+import { CONTACT, INFO_LINKS } from "@/lib/site";
 import { LogoMark } from "./logo";
 
 export function SiteFooter() {
@@ -14,6 +14,9 @@ export function SiteFooter() {
           <p className="max-w-xs text-sm text-stone-400">
             Sign-ups, UPI fees, attendance and WhatsApp updates for kids&apos; classes in gated communities.
           </p>
+          {CONTACT.email && (
+            <a href={`mailto:${CONTACT.email}`} className="inline-block text-sm font-bold text-brand-300 hover:text-white">✉️ {CONTACT.email}</a>
+          )}
         </div>
         <div>
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">Learn</p>
