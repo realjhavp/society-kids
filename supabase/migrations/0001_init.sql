@@ -74,6 +74,12 @@ create index attendance_program_day_idx on public.attendance (program_id, day);
 
 -- ---------------------------------------------------------------- RLS (coach side)
 
+-- Projects created with "grant API access to new tables" off need explicit grants.
+-- Only signed-in coaches touch tables directly; RLS below limits them to their own rows.
+grant usage on schema public to anon, authenticated;
+revoke all on public.coaches, public.programs, public.enrollments, public.attendance from anon;
+grant select, insert, update, delete on public.coaches, public.programs, public.enrollments, public.attendance to authenticated;
+
 alter table public.coaches enable row level security;
 alter table public.programs enable row level security;
 alter table public.enrollments enable row level security;
