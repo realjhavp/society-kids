@@ -16,27 +16,27 @@ export function SiteFooter() {
             The free back office for independent coaches who teach inside societies. You keep your parents and 100% of your fees.
           </p>
           {CONTACT.email && (
-            <a href={`mailto:${CONTACT.email}`} className="block text-sm font-bold text-brand-300 hover:text-white">✉️ {CONTACT.email}</a>
+            <a href={`mailto:${CONTACT.email}`} className="block py-1 text-sm font-bold text-brand-300 hover:text-white">✉️ {CONTACT.email}</a>
           )}
           {CONTACT.whatsapp && (
-            <a href={whatsappLink("Hi Society Kids team! ", CONTACT.whatsapp)} target="_blank" rel="noreferrer" className="block text-sm font-bold text-green-400 hover:text-white">💬 WhatsApp +91 {CONTACT.whatsapp.replace(/(\d{5})(\d{5})/, "$1 $2")}</a>
+            <a href={whatsappLink("Hi Society Kids team! ", CONTACT.whatsapp)} target="_blank" rel="noreferrer" className="block py-1 text-sm font-bold text-green-400 hover:text-white">💬 WhatsApp +91 {CONTACT.whatsapp.replace(/(\d{5})(\d{5})/, "$1 $2")}</a>
           )}
         </div>
         <div>
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">Learn</p>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-1 text-sm">
             {INFO_LINKS.slice(0, 3).map((l) => (
-              <li key={l.href}><Link href={l.href} className="hover:text-white">{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href} className="inline-block py-1.5 hover:text-white">{l.label}</Link></li>
             ))}
           </ul>
         </div>
         <div>
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">Help</p>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-1 text-sm">
             {INFO_LINKS.slice(3).map((l) => (
-              <li key={l.href}><Link href={l.href} className="hover:text-white">{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href} className="inline-block py-1.5 hover:text-white">{l.label}</Link></li>
             ))}
-            <li><Link href="/login" className="hover:text-white">Coach login</Link></li>
+            <li><Link href="/login" className="inline-block py-1.5 hover:text-white">Coach login</Link></li>
           </ul>
         </div>
       </div>

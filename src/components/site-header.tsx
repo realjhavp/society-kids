@@ -9,7 +9,8 @@ export function SiteHeader() {
         <nav className="flex items-center gap-1 text-sm font-bold text-stone-600">
           <Link href="/how-it-works" className="hidden rounded-xl px-3 py-2 hover:bg-stone-100/60 sm:block">How it works</Link>
           <Link href="/faq" className="hidden rounded-xl px-3 py-2 hover:bg-stone-100/60 sm:block">FAQs</Link>
-          <Link href="/login" className="btn-primary ml-1 px-4 py-2">Coach login</Link>
+          <Link href="/login" className="chip ml-1 sm:hidden">Coach login</Link>
+          <Link href="/login" className="btn-primary ml-1 hidden px-4 py-2 sm:inline-flex">Coach login</Link>
         </nav>
       </div>
     </header>

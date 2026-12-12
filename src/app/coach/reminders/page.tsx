@@ -19,7 +19,7 @@ export default async function RemindersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link href="/coach" className="text-sm text-stone-500">← All batches</Link>
+        <Link href="/coach" className="back-link">← All batches</Link>
         <h1 className="mt-1 text-2xl font-bold">Fees due</h1>
         <p className="text-sm text-stone-600">
           {unpaid.length === 0 ? "Nobody owes anything right now 🎉" : `${unpaid.length} unpaid · ${rupees(total)} outstanding`}
@@ -47,7 +47,7 @@ export default async function RemindersPage() {
               <a
                 target="_blank"
                 rel="noreferrer"
-                className="btn-whatsapp py-2"
+                className="btn-whatsapp"
                 href={whatsappLink(
                   reminderText({
                     parent: d.enrollment.parent_name,
@@ -61,7 +61,7 @@ export default async function RemindersPage() {
                   d.enrollment.parent_phone,
                 )}
               >
-                Remind
+                💬 Remind
               </a>
               <ConfirmButton d={d} />
             </DueRow>
@@ -74,14 +74,18 @@ export default async function RemindersPage() {
 
 function DueRow({ d, children }: { d: Awaited<ReturnType<typeof loadDues>>["dues"][number]; children: React.ReactNode }) {
   return (
-    <div className="card flex items-center justify-between gap-2">
-      <div className="min-w-0">
-        <p className="truncate font-medium">{d.enrollment.child_name} <span className="font-normal text-stone-500">· {d.enrollment.parent_name}</span></p>
-        <p className="truncate text-xs text-stone-500">
-          {d.program.title} · {d.period === ONCE ? "One-time" : monthLabel(d.period)} · {rupees(d.program.fee_rupees)}
-        </p>
+    <div className="card space-y-3 p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-bold">{d.enrollment.child_name}</p>
+          <p className="truncate text-sm text-stone-500">{d.program.title}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="font-bold">{rupees(d.program.fee_rupees)}</p>
+          <p className="text-xs text-stone-500">{d.period === ONCE ? "One-time" : monthLabel(d.period)}</p>
+        </div>
       </div>
-      <div className="flex shrink-0 gap-2 text-sm">{children}</div>
+      <div className="grid grid-cols-2 gap-2 text-sm">{children}</div>
     </div>
   );
 }
@@ -93,7 +97,7 @@ function ConfirmButton({ d }: { d: Awaited<ReturnType<typeof loadDues>>["dues"][
       <input type="hidden" name="program_id" value={d.program.id} />
       <input type="hidden" name="period" value={d.period} />
       <input type="hidden" name="status" value="paid" />
-      <button className="btn-secondary py-2">Paid ✓</button>
+      <button className="btn-secondary w-full">✓ Paid</button>
     </form>
   );
 }

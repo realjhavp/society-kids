@@ -55,6 +55,11 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
             <span className="rounded-2xl bg-amber-300 px-3 py-1.5 text-sm font-bold text-stone-900">🎟️ {left} seat{left === 1 ? "" : "s"} left</span>
           )}
         </div>
+        {p.is_open && !full && (
+          <a href="#register" className="btn-sun relative mt-5 w-full sm:w-auto">
+            {gathering ? "✋ Join the interest list" : "✏️ Register your child"}
+          </a>
+        )}
       </section>
 
       {gathering && p.min_kids && (
@@ -82,7 +87,7 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
       {facts.length > 0 && (
         <ul className="grid grid-cols-2 gap-3">
           {facts.map((f) => (
-            <li key={f.label} className="card p-4">
+            <li key={f.label} className={`card p-4 ${f.label === "Where" && f.value.length > 24 ? "col-span-2" : ""}`}>
               <p className="text-xs font-bold uppercase tracking-wide text-stone-400">{f.icon} {f.label}</p>
               <p className="mt-1 text-sm font-bold text-stone-800">{f.value}</p>
             </li>
@@ -97,7 +102,7 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
       ) : full ? (
         <p className="card bg-stone-100 text-center">This one is full. Please message {p.coach_name} to join the waitlist.</p>
       ) : (
-        <section className="space-y-3">
+        <section id="register" className="scroll-mt-20 space-y-3">
           <h2 className="text-2xl font-semibold">{gathering ? "Join the interest list ✋" : "Register your child ✏️"}</h2>
           <RegisterForm slug={slug} cta={gathering ? "Count my child in" : "Register and pay"} />
           <p className="text-center text-xs text-stone-500">

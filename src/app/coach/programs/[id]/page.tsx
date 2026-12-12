@@ -60,16 +60,16 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   return (
     <div className="space-y-5">
       <div>
-        <Link href="/coach" className="text-sm text-stone-500">← All batches</Link>
+        <Link href="/coach" className="back-link">← All batches</Link>
         <h1 className="mt-1 text-2xl font-bold">{program.title}</h1>
         <p className="text-sm text-stone-600">
           {[program.kind === "camp" ? "Camp" : "Batch", program.society, program.schedule, feeLabel(program.fee_rupees, program.fee_period)]
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <div className="mt-2 flex gap-3 text-sm">
-          <Link href={`/coach/programs/${id}/edit`} className="text-brand-600">Edit</Link>
-          <Link href={`/p/${program.slug}`} className="text-brand-600">View sign-up page</Link>
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+          <Link href={`/coach/programs/${id}/edit`} className="chip">✏️ Edit</Link>
+          <Link href={`/p/${program.slug}`} className="chip">👀 View sign-up page</Link>
         </div>
       </div>
 
@@ -101,29 +101,34 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       <section className="card space-y-3">
         <h2 className="font-semibold">Share the sign-up link</h2>
         <p className="break-all rounded-lg bg-stone-100 p-2 text-sm">{link}</p>
-        <div className="grid grid-cols-2 gap-2">
-          <a href={whatsappLink(shareText)} target="_blank" rel="noreferrer" className="btn-whatsapp">Share on WhatsApp</a>
+        <div className="grid gap-2 min-[400px]:grid-cols-2">
+          <a href={whatsappLink(shareText)} target="_blank" rel="noreferrer" className="btn-whatsapp">💬 Share on WhatsApp</a>
           <CopyButton text={shareText} label="Copy message" />
         </div>
       </section>
 
+      {!gathering && (
       <div className="grid grid-cols-3 gap-2 text-center">
         <Stat label="Kids" value={`${active.length}${program.seats ? `/${program.seats}` : ""}`} />
         <Stat label={monthly ? `Paid · ${monthLabel(period)}` : "Paid"} value={`${paidCount}/${due.length}`} />
         <Stat label="Collected" value={rupees(collected)} />
       </div>
+      )}
 
-      {monthly && (
-        <div className="flex items-center justify-between text-sm">
-          <Link href={`/coach/programs/${id}?month=${addMonths(period, -1)}`} className="btn-secondary px-3 py-2">←</Link>
-          <span className="font-semibold">Fees for {monthLabel(period)} · due on the {ordinal(program.fee_due_day)}</span>
-          <Link href={`/coach/programs/${id}?month=${addMonths(period, 1)}`} className="btn-secondary px-3 py-2">→</Link>
+      {monthly && !gathering && (
+        <div className="flex items-center justify-between gap-2 text-sm">
+          <Link href={`/coach/programs/${id}?month=${addMonths(period, -1)}`} aria-label="Previous month" className="btn-secondary size-11 shrink-0 p-0">←</Link>
+          <p className="text-center leading-tight">
+            <span className="block font-bold">Fees for {monthLabel(period)}</span>
+            <span className="text-xs text-stone-500">due on the {ordinal(program.fee_due_day)}</span>
+          </p>
+          <Link href={`/coach/programs/${id}?month=${addMonths(period, 1)}`} aria-label="Next month" className="btn-secondary size-11 shrink-0 p-0">→</Link>
         </div>
       )}
 
       <div className="grid grid-cols-2 gap-2">
-        <Link href={`/coach/programs/${id}/attendance`} className="btn-primary">Take attendance</Link>
-        <a href={whatsappLink(groupUpdate)} target="_blank" rel="noreferrer" className="btn-secondary">Message parents group</a>
+        <Link href={`/coach/programs/${id}/attendance`} className="btn-primary">🙋 Attendance</Link>
+        <a href={whatsappLink(groupUpdate)} target="_blank" rel="noreferrer" className="btn-secondary">📣 Message group</a>
       </div>
 
       <section className="space-y-2">
@@ -169,9 +174,9 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="card p-3">
-      <p className="text-lg font-bold">{value}</p>
-      <p className="text-xs text-stone-500">{label}</p>
+    <div className="card px-2 py-3">
+      <p className="text-lg font-bold leading-tight">{value}</p>
+      <p className="mt-0.5 text-xs leading-tight text-stone-500">{label}</p>
     </div>
   );
 }
@@ -188,7 +193,7 @@ function KidRow({
   return (
     <li className="card space-y-2">
       <div className="flex items-start justify-between gap-2">
-        <div>
+        <div className="min-w-0">
           <p className="font-semibold">
             {e.child_name}
             {e.child_age ? <span className="font-normal text-stone-500"> · {e.child_age} yrs</span> : null}
@@ -198,32 +203,40 @@ function KidRow({
           {payment?.ref && <p className="text-xs text-stone-500">UPI ref: {payment.ref}</p>}
         </div>
         {due ? (
-          <span className={`badge ${PAY_BADGE[status]}`}>{PAY_LABEL[status]}</span>
+          <span className={`badge shrink-0 whitespace-nowrap ${PAY_BADGE[status]}`}>{PAY_LABEL[status]}</span>
         ) : (
-          <span className="badge bg-stone-100 text-stone-500">{isGathering(program) ? "Interested" : "Not due"}</span>
+          <span className="badge shrink-0 whitespace-nowrap bg-stone-100 text-stone-500">{isGathering(program) ? "Interested" : "Not due"}</span>
         )}
       </div>
-      <div className="flex flex-wrap gap-2 text-sm">
+      <div className="grid grid-cols-2 gap-2 text-sm">
         {due && (
           <form action={setPaymentStatus}>
             <input type="hidden" name="enrollment_id" value={e.id} />
             <input type="hidden" name="program_id" value={program.id} />
             <input type="hidden" name="period" value={period} />
             <input type="hidden" name="status" value={status === "paid" ? "unpaid" : "paid"} />
-            <button className={status === "paid" ? "btn-secondary py-2" : "btn-primary py-2"}>
-              {status === "paid" ? "Mark unpaid" : status === "claimed" ? "Confirm paid" : "Mark paid"}
+            <button className={`w-full ${status === "paid" ? "btn-secondary" : "btn-primary"}`}>
+              {status === "paid" ? "Mark unpaid" : status === "claimed" ? "✓ Confirm paid" : "✓ Mark paid"}
             </button>
           </form>
         )}
-        {due && status !== "paid" && (
-          <a href={whatsappLink(reminder, e.parent_phone)} target="_blank" rel="noreferrer" className="btn-whatsapp py-2">Fee reminder</a>
+        {due && status !== "paid" ? (
+          <a href={whatsappLink(reminder, e.parent_phone)} target="_blank" rel="noreferrer" className="btn-whatsapp">Fee reminder</a>
+        ) : (
+          <a href={whatsappLink(hello, e.parent_phone)} target="_blank" rel="noreferrer" className={`btn-secondary ${due ? "" : "col-span-2"}`}>💬 WhatsApp</a>
         )}
-        <a href={whatsappLink(hello, e.parent_phone)} target="_blank" rel="noreferrer" className="btn-secondary py-2">WhatsApp</a>
-        <form action={setEnrollmentStatus} className="ml-auto">
+      </div>
+      <div className="-mb-2 flex items-center justify-between border-t border-stone-100 pt-1 text-sm">
+        {due && status !== "paid" ? (
+          <a href={whatsappLink(hello, e.parent_phone)} target="_blank" rel="noreferrer" className="py-2 font-bold text-stone-600">💬 Message parent</a>
+        ) : (
+          <a href={`tel:+91${e.parent_phone}`} className="py-2 font-bold text-stone-600">📞 Call</a>
+        )}
+        <form action={setEnrollmentStatus}>
           <input type="hidden" name="enrollment_id" value={e.id} />
           <input type="hidden" name="program_id" value={program.id} />
           <input type="hidden" name="status" value="cancelled" />
-          <button className="py-2 text-stone-500">Remove</button>
+          <button className="py-2 pl-4 text-stone-400 hover:text-red-600">Remove</button>
         </form>
       </div>
     </li>

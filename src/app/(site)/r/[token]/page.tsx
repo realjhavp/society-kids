@@ -107,12 +107,19 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
           </div>
           <a href={pay} className="btn-primary w-full py-4 text-base">Pay with any UPI app</a>
           <div className="space-y-2 text-center text-sm text-stone-600">
-            <p>On a computer? Scan with your phone:</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qr} alt="UPI QR code" className="mx-auto size-48" />
+            <div className="hidden sm:block">
+              <p>On a computer? Scan with your phone:</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qr} alt="UPI QR code" className="mx-auto size-48" />
+            </div>
+            <details className="sm:hidden">
+              <summary className="cursor-pointer py-2 font-bold text-stone-600">Paying from another phone? Show QR code</summary>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qr} alt="UPI QR code" className="mx-auto mt-2 size-52" />
+            </details>
             <div className="flex items-center justify-center gap-2">
               <span>UPI ID: <b>{r.upi_id}</b></span>
-              <CopyButton text={r.upi_id} label="Copy" className="btn-secondary px-2 py-1" />
+              <CopyButton text={r.upi_id} label="Copy" className="btn-secondary min-h-9 px-3 py-1.5" />
             </div>
           </div>
           <hr className="border-stone-200" />

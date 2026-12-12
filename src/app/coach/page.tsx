@@ -26,15 +26,15 @@ export default async function CoachHome() {
         <h1 className="text-3xl font-bold">Hi {coach.name.split(" ")[0] || "coach"} 👋</h1>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
           { n: programs.filter((p) => p.is_open).length, label: "Open batches", tint: "bg-brand-100 text-brand-800" },
           { n: enrollments.length, label: "Kids enrolled", tint: "bg-pine-100 text-pine-800" },
           { n: unpaidNow + toConfirm, label: "Fees pending", tint: "bg-amber-100 text-amber-900" },
         ].map((s) => (
-          <div key={s.label} className={`rounded-3xl p-4 ${s.tint}`}>
+          <div key={s.label} className={`rounded-3xl p-3 sm:p-4 ${s.tint}`}>
             <p className="font-display text-3xl font-bold">{s.n}</p>
-            <p className="text-xs font-bold">{s.label}</p>
+            <p className="text-xs leading-tight font-bold">{s.label}</p>
           </div>
         ))}
       </div>
@@ -76,12 +76,12 @@ export default async function CoachHome() {
             const claimed = open.filter((d) => d.claimed).length;
             return (
               <li key={p.id}>
-                <Link href={`/coach/programs/${p.id}`} className="card flex gap-4 transition hover:-translate-y-0.5">
-                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-100 to-amber-100 text-3xl">{activityEmoji(p.activity, p.title)}</span>
+                <Link href={`/coach/programs/${p.id}`} className="card flex gap-3 p-4 transition hover:-translate-y-0.5 active:scale-[0.99] sm:gap-4 sm:p-5">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-100 to-amber-100 text-2xl sm:size-14 sm:text-3xl">{activityEmoji(p.activity, p.title)}</span>
                   <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-display text-lg font-semibold">{p.title}</p>
-                    <span className={`badge ${isGathering(p) ? "bg-amber-100 text-amber-900" : p.is_open ? "bg-green-100 text-green-800" : "bg-stone-100 text-stone-600"}`}>
+                    <p className="font-display text-lg leading-tight font-semibold">{p.title}</p>
+                    <span className={`badge shrink-0 whitespace-nowrap ${isGathering(p) ? "bg-amber-100 text-amber-900" : p.is_open ? "bg-green-100 text-green-800" : "bg-stone-100 text-stone-600"}`}>
                       {isGathering(p) ? "Gathering" : p.is_open ? "Open" : "Closed"}
                     </span>
                   </div>
@@ -94,10 +94,12 @@ export default async function CoachHome() {
                       <Progress value={active.length} max={p.min_kids} />
                     </div>
                   ) : (
-                  <p className="text-sm">
-                    <b>{active.length}</b>{p.seats ? `/${p.seats}` : ""} kids · <b>{paid}</b>/{dueNow.length} paid{p.fee_period === "month" ? ` in ${monthLabel(period).split(" ")[0]}` : ""}
-                    {claimed > 0 && <span className="text-amber-700"> · {claimed} to confirm</span>} · {feeLabel(p.fee_rupees, p.fee_period)}
-                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1 text-xs font-bold">
+                    <span className="rounded-full bg-stone-100 px-2 py-1">👧 {active.length}{p.seats ? `/${p.seats}` : ""} kids</span>
+                    <span className="rounded-full bg-green-50 px-2 py-1 text-green-800">✓ {paid}/{dueNow.length} paid{p.fee_period === "month" ? ` in ${monthLabel(period).split(" ")[0]}` : ""}</span>
+                    {claimed > 0 && <span className="rounded-full bg-amber-100 px-2 py-1 text-amber-900">{claimed} to confirm</span>}
+                    <span className="rounded-full bg-stone-100 px-2 py-1">{feeLabel(p.fee_rupees, p.fee_period)}</span>
+                  </div>
                   )}
                   </div>
                 </Link>

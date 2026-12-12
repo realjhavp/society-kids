@@ -23,7 +23,7 @@ export default function CoachLayout({ children }: LayoutProps<"/coach">) {
           <span>© 2026 Society Kids</span>
           <nav className="flex flex-wrap gap-x-4 gap-y-1">
             {INFO_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-brand-600">{l.label}</Link>
+              <Link key={l.href} href={l.href} className="py-1.5 hover:text-brand-600">{l.label}</Link>
             ))}
           </nav>
         </div>
