@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
@@ -26,10 +27,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
 
   return (
     <div className="space-y-4">
-      <div>
-        <Link href={`/coach/programs/${id}`} className="back-link">← {program.title}</Link>
-        <h1 className="mt-1 text-2xl font-bold">Attendance</h1>
-      </div>
+      <PageHeader icon="🙋" title="Attendance" back={{ href: `/coach/programs/${id}`, label: program.title }} subtitle={`${kids.length} kids · ${dateLabel(day)}`} />
 
       <form className="flex items-end gap-2">
         <div className="flex-1">
@@ -46,7 +44,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
       ) : (
         <form action={saveAttendance.bind(null, id, day)} className="space-y-3">
           <p className="text-sm text-stone-600">Tick the kids who came{isMarked ? "" : ". Everyone starts ticked"}.</p>
-          <ul className="space-y-2">
+          <ul className="grid gap-2 md:grid-cols-2 md:gap-3">
             {kids.map((k) => (
               <li key={k.id}>
                 <input type="hidden" name="enrollment_id" value={k.id} />

@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireCoach, siteUrl } from "@/lib/coach";
@@ -20,8 +21,7 @@ export default async function RemindersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link href="/coach" className="back-link">← All batches</Link>
-        <h1 className="mt-1 text-2xl font-bold">Fees due</h1>
+        <PageHeader icon="💸" title="Fees due" back={{ href: "/coach", label: "All batches" }} subtitle="Chase what's unpaid and confirm what parents say they've paid." />
         {unpaid.length === 0 && toConfirm.length === 0 ? (
           <div className="card mt-3 space-y-1 bg-green-50 text-center ring-green-200">
             <p className="float inline-block text-4xl">🎉</p>
@@ -29,7 +29,7 @@ export default async function RemindersPage() {
             <p className="text-sm text-green-800">Nothing to chase. Enjoy your class.</p>
           </div>
         ) : (
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="mt-3 grid grid-cols-2 gap-2 md:gap-3">
             <div className="rounded-3xl bg-amber-100 p-4 text-amber-900">
               <p className="text-xs font-bold">💸 Outstanding</p>
               <p className="font-display text-2xl font-bold">{rupees(total)}</p>
@@ -48,11 +48,13 @@ export default async function RemindersPage() {
         <section className="space-y-2">
           <h2 className="font-semibold">Parents say they&apos;ve paid ({toConfirm.length})</h2>
           <p className="text-sm text-stone-600">Check your UPI app, then confirm.</p>
+          <div className="grid gap-2 md:grid-cols-2 md:gap-3">
           {toConfirm.map((d) => (
             <DueRow key={`${d.enrollment.id}:${d.period}`} d={d}>
               <ConfirmButton d={d} />
             </DueRow>
           ))}
+          </div>
         </section>
       )}
 
@@ -80,6 +82,7 @@ export default async function RemindersPage() {
               ),
             }))}
           />
+          <div className="grid gap-2 pt-1 md:grid-cols-2 md:gap-3">
           {unpaid.map((d) => (
             <DueRow key={`${d.enrollment.id}:${d.period}`} d={d}>
               <a
@@ -104,6 +107,7 @@ export default async function RemindersPage() {
               <ConfirmButton d={d} />
             </DueRow>
           ))}
+          </div>
         </section>
       )}
     </div>

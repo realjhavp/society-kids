@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireCoach, siteUrl } from "@/lib/coach";
@@ -51,22 +52,17 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
   return (
     <div className="space-y-5">
-      <div>
-        <Link href="/coach" className="back-link">← All batches</Link>
-        <div className="mt-1 flex items-center gap-3">
-          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-100 to-amber-100 text-3xl shadow-sm">{activityEmoji(program.activity, program.title)}</span>
-          <h1 className="text-2xl leading-tight font-bold">{program.title}</h1>
-        </div>
-        <p className="mt-2 text-sm text-stone-600">
-          {[program.society, program.schedule, feeLabel(program.fee_rupees, program.fee_period)]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+      <PageHeader
+        icon={activityEmoji(program.activity, program.title)}
+        title={program.title}
+        back={{ href: "/coach", label: "All batches" }}
+        subtitle={[program.society, program.schedule, feeLabel(program.fee_rupees, program.fee_period)].filter(Boolean).join(" · ")}
+      >
+        <div className="flex flex-wrap gap-2 text-sm">
           <Link href={`/coach/programs/${id}/edit`} className="chip">✏️ Edit</Link>
           <Link href={`/p/${program.slug}`} className="chip">👀 View sign-up page</Link>
         </div>
-      </div>
+      </PageHeader>
 
       <nav className="sticky top-16 z-20 -mx-4 bg-cream/90 px-4 py-2 backdrop-blur" aria-label="Batch sections">
         <div className="grid grid-cols-3 gap-1 rounded-2xl bg-stone-200/70 p-1 text-sm font-bold">
@@ -104,13 +100,19 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       )}
 
       {tab === "share" && (
-        <section className="space-y-3">
-          <p className="text-sm font-bold text-stone-500">Message for your society group</p>
-          <div className="rounded-3xl rounded-tl-md bg-[#dcf8c6] p-4 text-sm whitespace-pre-line text-stone-800 shadow-sm">{shareText}</div>
-          <a href={whatsappLink(shareText)} target="_blank" rel="noreferrer" className="btn-whatsapp w-full py-3.5 text-base">💬 Share on WhatsApp</a>
-          <div className="grid grid-cols-2 gap-2">
-            <CopyButton text={link} label="🔗 Copy link" />
-            <CopyButton text={shareText} label="📋 Copy message" />
+        <section className="grid gap-3 md:grid-cols-[1.2fr_1fr] md:items-start md:gap-6">
+          <div className="space-y-2">
+            <p className="text-sm font-bold text-stone-500">Message for your society group</p>
+            <div className="rounded-3xl rounded-tl-md bg-[#dcf8c6] p-4 text-sm whitespace-pre-line text-stone-800 shadow-sm">{shareText}</div>
+          </div>
+          <div className="space-y-3 md:card md:sticky md:top-36">
+            <p className="hidden font-display text-xl font-semibold md:block">Share it in one tap</p>
+            <p className="hidden text-sm text-stone-600 md:block">Post this in your society&apos;s WhatsApp group. Parents sign up from the link, and you see them here.</p>
+            <a href={whatsappLink(shareText)} target="_blank" rel="noreferrer" className="btn-whatsapp w-full py-3.5 text-base">💬 Share on WhatsApp</a>
+            <div className="grid grid-cols-2 gap-2">
+              <CopyButton text={link} label="🔗 Copy link" />
+              <CopyButton text={shareText} label="📋 Copy message" />
+            </div>
           </div>
         </section>
       )}
@@ -154,7 +156,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
             <Link href={tabHref("share")} className="btn-whatsapp w-full">💬 Share your link</Link>
           </div>
         )}
-        <ul className="space-y-2">
+        <ul className="grid gap-2 md:grid-cols-2 md:gap-3">
           {active.map((e) => (
             <KidRow
               key={e.id}

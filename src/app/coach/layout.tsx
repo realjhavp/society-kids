@@ -7,7 +7,7 @@ export default function CoachLayout({ children }: LayoutProps<"/coach">) {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-cream/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
           <Logo href="/coach" />
           <div className="flex items-center gap-2">
             <CoachTopNav />
@@ -17,9 +17,9 @@ export default function CoachLayout({ children }: LayoutProps<"/coach">) {
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6">{children}</main>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-8">{children}</main>
       <footer className="border-t border-stone-200 pb-24 sm:pb-0">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-5 text-xs text-stone-500">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-5 text-xs text-stone-500">
           <span>© 2026 Society Kids</span>
           <nav className="flex flex-wrap gap-x-4 gap-y-1">
             {INFO_LINKS.map((l) => (

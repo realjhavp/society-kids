@@ -67,7 +67,10 @@ export default async function CoachHome() {
         </Link>
       )}
 
-      <Link href="/coach/programs/new" className="btn-primary w-full py-3.5 text-base">＋ New batch or camp</Link>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <h2 className="hidden text-2xl font-semibold md:block">Your batches</h2>
+        <Link href="/coach/programs/new" className="btn-primary w-full py-3.5 text-base md:w-auto md:px-6">＋ New batch or camp</Link>
+      </div>
 
       {programs.length === 0 ? (
         <div className="card space-y-2 overflow-hidden px-0 pt-10 pb-0 text-center">
@@ -77,7 +80,7 @@ export default async function CoachHome() {
           <SocietyScene className="mt-4 h-24 w-full" />
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
           {programs.map((p) => {
             const active = enrollments.filter((e) => e.program_id === p.id);
             const period = defaultPeriod(p.fee_period);
@@ -86,8 +89,8 @@ export default async function CoachHome() {
             const paid = dueNow.length - open.length;
             const claimed = open.filter((d) => d.claimed).length;
             return (
-              <li key={p.id}>
-                <Link href={`/coach/programs/${p.id}`} className="card flex gap-3 p-4 transition hover:-translate-y-0.5 active:scale-[0.99] sm:gap-4 sm:p-5">
+              <li key={p.id} className="h-full">
+                <Link href={`/coach/programs/${p.id}`} className="card flex h-full gap-3 p-4 transition hover:-translate-y-0.5 active:scale-[0.99] sm:gap-4 sm:p-5">
                   <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-100 to-amber-100 text-2xl sm:size-14 sm:text-3xl">{activityEmoji(p.activity, p.title)}</span>
                   <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-start justify-between gap-2">

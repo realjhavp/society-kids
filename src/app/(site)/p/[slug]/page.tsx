@@ -42,7 +42,8 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
   ].filter(Boolean) as { icon: string; label: string; value: string }[];
 
   return (
-    <div className="mx-auto max-w-lg space-y-5 px-4 py-6">
+    <div className="mx-auto max-w-lg space-y-5 px-4 py-6 md:grid md:max-w-5xl md:grid-cols-[1.15fr_1fr] md:items-start md:gap-8 md:space-y-0 md:py-10">
+      <div className="space-y-5">
       <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-500 via-brand-400 to-amber-300 p-6 text-white shadow-lg shadow-brand-900/20">
         <span className="pointer-events-none absolute -right-6 -bottom-8 text-[9rem] leading-none opacity-25 select-none">{emoji}</span>
         <div className="dots pointer-events-none absolute inset-0 opacity-20" />
@@ -57,7 +58,7 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
           )}
         </div>
         {p.is_open && !full && (
-          <a href="#register" className="btn-sun relative mt-5 w-full sm:w-auto">
+          <a href="#register" className="btn-sun relative mt-5 w-full sm:w-auto md:hidden">
             {gathering ? "✋ Join the interest list" : "✏️ Register your child"}
           </a>
         )}
@@ -125,12 +126,15 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
         )}
       </section>
 
+      </div>
+
+      <div className="md:sticky md:top-24">
       {!p.is_open ? (
         <p className="card bg-stone-100 text-center font-bold">Registrations are closed.</p>
       ) : full ? (
         <p className="card bg-stone-100 text-center">This one is full. Please message {p.coach_name} to join the waitlist.</p>
       ) : (
-        <section id="register" className="scroll-mt-20 space-y-3">
+        <section id="register" className="scroll-mt-20 space-y-3 md:rounded-[2rem] md:bg-gradient-to-br md:from-brand-50 md:to-amber-50 md:p-6 md:ring-1 md:ring-brand-100">
           <h2 className="text-2xl font-semibold">{gathering ? "Join the interest list ✋" : "Register your child ✏️"}</h2>
           <RegisterForm slug={slug} cta={gathering ? "Count my child in" : "Register and pay"} />
           <p className="text-center text-xs text-stone-500">
@@ -140,6 +144,7 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
           </p>
         </section>
       )}
+      </div>
     </div>
   );
 }
