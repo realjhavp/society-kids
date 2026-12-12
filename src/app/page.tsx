@@ -19,6 +19,7 @@ export default function Home() {
         <li>🙋 One-tap attendance</li>
         <li>💬 Ready-made WhatsApp reminders and updates</li>
       </ul>
+      <p className="text-center text-xs text-slate-400"><Link href="/privacy">Privacy policy</Link></p>
     </div>
   );
 }
