@@ -28,7 +28,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
     <div className="space-y-4">
       <div>
         <Link href={`/coach/programs/${id}`} className="back-link">← {program.title}</Link>
-        <h1 className="mt-1 text-2xl font-bold">🙋 Attendance</h1>
+        <h1 className="mt-1 text-2xl font-bold">Attendance</h1>
       </div>
 
       <form className="flex items-end gap-2">

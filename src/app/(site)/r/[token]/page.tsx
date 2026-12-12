@@ -12,6 +12,7 @@ import { ClaimForm } from "./claim-form";
 import { Progress } from "@/components/progress";
 import { siteUrl } from "@/lib/coach";
 import { Confetti } from "@/components/confetti";
+import { HomeScreenTip } from "@/components/home-screen-tip";
 
 export const metadata: Metadata = { title: "Your registration", robots: { index: false } };
 
@@ -63,9 +64,9 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
               ? "We'll let you know once the batch starts. You'll pay right here."
               : `This page is your link to pay${monthly ? " every month" : ""} and check status.`}
           </p>
-          <p className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-stone-600 ring-1 ring-stone-200">📌 Bookmark this page or save it in WhatsApp</p>
         </section>
       )}
+      {isNew && <HomeScreenTip />}
 
       <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-pine-700 via-pine-600 to-brand-500 p-6 text-white shadow-lg">
         <span className="pointer-events-none absolute -right-4 -bottom-6 text-[8rem] leading-none opacity-20 select-none">{activityEmoji(r.program_title)}</span>

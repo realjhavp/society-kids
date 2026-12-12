@@ -6,6 +6,7 @@ import { rupees, whatsappLink } from "@/lib/format";
 import { monthLabel, ONCE } from "@/lib/fees";
 import { reminderText } from "@/lib/messages";
 import { setPaymentStatus } from "../actions";
+import { ReminderRunner } from "./runner";
 
 export const metadata: Metadata = { title: "Fee reminders" };
 
@@ -58,7 +59,27 @@ export default async function RemindersPage() {
       {unpaid.length > 0 && (
         <section className="space-y-2">
           <h2 className="font-semibold">Send reminders ({unpaid.length})</h2>
-          <p className="text-sm text-stone-600">Each button opens WhatsApp with the message ready. Tap send, come back, and do the next one.</p>
+          <p className="text-sm text-stone-600">Each opens WhatsApp with a polite message ready. Tap send, come back, and go to the next.</p>
+          <ReminderRunner
+            items={unpaid.map((d) => ({
+              key: `${d.enrollment.id}:${d.period}`,
+              child: d.enrollment.child_name,
+              detail: `${d.program.title} · ${d.period === ONCE ? "One-time" : monthLabel(d.period)}`,
+              amount: rupees(d.program.fee_rupees),
+              href: whatsappLink(
+                reminderText({
+                  parent: d.enrollment.parent_name,
+                  child: d.enrollment.child_name,
+                  coach: coach.name,
+                  title: d.program.title,
+                  fee: d.program.fee_rupees,
+                  period: d.period,
+                  link: `${base}/r/${d.enrollment.access_token}`,
+                }),
+                d.enrollment.parent_phone,
+              ),
+            }))}
+          />
           {unpaid.map((d) => (
             <DueRow key={`${d.enrollment.id}:${d.period}`} d={d}>
               <a
