@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
 import { dateLabel, feeLabel } from "@/lib/format";
 import { loadDues } from "@/lib/dues";
@@ -24,6 +25,7 @@ export default async function CoachHome() {
   const unpaidNow = dues.filter((d) => !d.claimed).length;
   const toConfirm = dues.filter((d) => d.claimed).length;
   const needsProfile = !coach.upi_id || !coach.phone;
+  if (needsProfile && programs.length === 0) redirect("/coach/welcome");
 
   return (
     <div className="space-y-5">

@@ -29,7 +29,7 @@ export async function saveProfile(_: FormState, form: FormData): Promise<FormSta
     .eq("id", coach.id);
   if (error) return { error: error.message };
   revalidatePath("/coach", "layout");
-  redirect("/coach");
+  redirect(form.get("first") ? "/coach/programs/new?first=1" : "/coach");
 }
 
 function programFields(form: FormData) {
@@ -77,7 +77,7 @@ export async function createProgram(_: FormState, form: FormData): Promise<FormS
   if (error) return { error: error.message };
   await supabase.rpc("maybe_start_program", { p_program_id: data.id });
   revalidatePath("/coach");
-  redirect(`/coach/programs/${data.id}`);
+  redirect(`/coach/programs/${data.id}/ready`);
 }
 
 export async function updateProgram(id: string, _: FormState, form: FormData): Promise<FormState> {

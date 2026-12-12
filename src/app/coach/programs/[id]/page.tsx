@@ -4,7 +4,7 @@ import { requireCoach, siteUrl } from "@/lib/coach";
 import { ageLabel, dateLabel, feeLabel, rupees, whatsappLink } from "@/lib/format";
 import type { Enrollment, Payment, PaymentStatus, Program } from "@/lib/types";
 import { addMonths, currentMonthIST, defaultPeriod, isDue, isGathering, isMonth, monthLabel } from "@/lib/fees";
-import { ordinal, reminderText } from "@/lib/messages";
+import { ordinal, reminderText, shareMessage } from "@/lib/messages";
 import { CopyButton } from "@/components/copy-button";
 import { Progress } from "@/components/progress";
 import { setEnrollmentStatus, setPaymentStatus, startProgram } from "../../actions";
@@ -42,18 +42,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   const paidCount = paidRows.length;
   const collected = paidRows.reduce((sum, p) => sum + (p?.amount ?? 0), 0);
 
-  const shareText = [
-    `🎉 ${program.title}${program.society ? ` at ${program.society}` : ""}`,
-    program.schedule && `🗓️ ${program.schedule}${program.start_date ? `, from ${dateLabel(program.start_date)}` : ""}`,
-    program.venue && `📍 ${program.venue}`,
-    ageLabel(program.age_min, program.age_max) && `👧 ${ageLabel(program.age_min, program.age_max)}`,
-    `💰 ${feeLabel(program.fee_rupees, program.fee_period)}`,
-    program.seats ? `Only ${program.seats} seats.` : "",
-    gathering && program.min_kids ? `✋ Starts once ${program.min_kids} kids join (${active.length} so far). No payment until it's on!` : "",
-    `Register here: ${link}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
+  const shareText = shareMessage(program, active.length, link);
 
   const startedText = `🎉 It's on! ${program.title} has ${active.length} kids, so the batch is starting${program.start_date ? ` on ${dateLabel(program.start_date)}` : ""}${program.schedule ? ` (${program.schedule})` : ""}. I'll send each parent their payment link on WhatsApp. Thank you! – ${coach.name}`;
   const groupUpdate = `Hi parents 👋 Reminder: ${program.title} ${program.schedule ? `(${program.schedule})` : ""}${program.venue ? ` at ${program.venue}` : ""}. See you there! – ${coach.name}`;
