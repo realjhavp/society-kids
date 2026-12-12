@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireCoach } from "@/lib/coach";
+import { dateLabel, todayIST, whatsappLink } from "@/lib/format";
+import type { Enrollment, Program } from "@/lib/types";
+import { SubmitButton } from "@/components/submit-button";
+import { saveAttendance } from "../../../actions";
+
+export default async function AttendancePage({ params, searchParams }: PageProps<"/coach/programs/[id]/attendance">) {
+  const { id } = await params;
+  const sp = await searchParams;
+  const day = typeof sp.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(sp.day) ? sp.day : todayIST();
+  const saved = sp.saved === "1";
+  const { supabase } = await requireCoach();
+
+  const [{ data: program }, { data: enrollments }, { data: marks }] = await Promise.all([
+    supabase.from("programs").select("*").eq("id", id).maybeSingle<Program>(),
+    supabase.from("enrollments").select("*").eq("program_id", id).eq("status", "active").order("child_name"),
+    supabase.from("attendance").select("enrollment_id, present").eq("program_id", id).eq("day", day),
+  ]);
+  if (!program) notFound();
+  const kids = (enrollments ?? []) as Enrollment[];
+  const marked = new Map((marks ?? []).map((m) => [m.enrollment_id as string, m.present as boolean]));
+  const isMarked = marked.size > 0;
+  const absent = kids.filter((k) => marked.get(k.id) === false);
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Link href={`/coach/programs/${id}`} className="text-sm text-slate-500">← {program.title}</Link>
+        <h1 className="mt-1 text-2xl font-bold">Attendance</h1>
+      </div>
+
+      <form className="flex items-end gap-2">
+        <div className="flex-1">
+          <label className="label" htmlFor="day">Date</label>
+          <input id="day" name="day" type="date" defaultValue={day} className="input" />
+        </div>
+        <button className="btn-secondary">Go</button>
+      </form>
+
+      {saved && <p className="rounded-xl bg-green-50 p-3 text-sm text-green-800">Saved attendance for {dateLabel(day)}.</p>}
+
+      {kids.length === 0 ? (
+        <p className="text-sm text-slate-500">No kids registered yet.</p>
+      ) : (
+        <form action={saveAttendance.bind(null, id, day)} className="space-y-3">
+          <p className="text-sm text-slate-600">Tick the kids who came{isMarked ? "" : ". Everyone starts ticked"}.</p>
+          <ul className="space-y-2">
+            {kids.map((k) => (
+              <li key={k.id}>
+                <input type="hidden" name="enrollment_id" value={k.id} />
+                <label className="card flex cursor-pointer items-center gap-3 has-[:checked]:bg-green-50 has-[:checked]:ring-green-300">
+                  <input type="checkbox" name="present" value={k.id} defaultChecked={marked.get(k.id) ?? true} className="size-6 accent-green-600" />
+                  <span className="font-medium">{k.child_name}</span>
+                  <span className="ml-auto text-xs text-slate-500">{k.flat}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <SubmitButton>Save attendance</SubmitButton>
+        </form>
+      )}
+
+      {absent.length > 0 && (
+        <section className="card space-y-2">
+          <h2 className="font-semibold">Absent today ({absent.length})</h2>
+          {absent.map((k) => (
+            <a
+              key={k.id}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-whatsapp w-full py-2"
+              href={whatsappLink(`Hi ${k.parent_name}, we missed ${k.child_name} at ${program.title} today (${dateLabel(day)}). Hope all is well! 🙂`, k.parent_phone)}
+            >
+              Message {k.parent_name}
+            </a>
+          ))}
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,124 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { requireCoach } from "@/lib/coach";
+import { isValidPhone, normalizePhone, slugify } from "@/lib/format";
+
+export type FormState = { error?: string; ok?: boolean };
+
+const str = (f: FormData, k: string, max = 200) => String(f.get(k) ?? "").trim().slice(0, max);
+const intOrNull = (f: FormData, k: string) => {
+  const v = str(f, k);
+  if (!v) return null;
+  const n = Number.parseInt(v, 10);
+  return Number.isFinite(n) ? n : null;
+};
+
+export async function saveProfile(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase, coach } = await requireCoach();
+  const phone = normalizePhone(str(form, "phone"));
+  const upi_id = str(form, "upi_id", 80).toLowerCase();
+  const name = str(form, "name", 80);
+  if (!name) return { error: "Please enter your name." };
+  if (!isValidPhone(phone)) return { error: "Please enter a valid 10-digit mobile number." };
+  if (!/^[\w.\-]{2,}@[a-z]{2,}$/i.test(upi_id)) return { error: "That UPI ID doesn't look right. It should look like name@okhdfcbank." };
+  const { error } = await supabase
+    .from("coaches")
+    .update({ name, phone, upi_id, upi_name: str(form, "upi_name", 80) || name })
+    .eq("id", coach.id);
+  if (error) return { error: error.message };
+  revalidatePath("/coach", "layout");
+  redirect("/coach");
+}
+
+function programFields(form: FormData) {
+  return {
+    kind: str(form, "kind") === "camp" ? "camp" : "batch",
+    title: str(form, "title", 100),
+    activity: str(form, "activity", 60),
+    society: str(form, "society", 100),
+    venue: str(form, "venue", 100),
+    description: str(form, "description", 2000),
+    schedule: str(form, "schedule", 200),
+    start_date: str(form, "start_date") || null,
+    end_date: str(form, "end_date") || null,
+    age_min: intOrNull(form, "age_min"),
+    age_max: intOrNull(form, "age_max"),
+    fee_rupees: intOrNull(form, "fee_rupees") ?? 0,
+    fee_period: str(form, "fee_period") === "one_time" ? "one_time" : "month",
+    seats: intOrNull(form, "seats"),
+    is_open: form.get("is_open") !== null,
+  } as const;
+}
+
+function validateProgram(p: ReturnType<typeof programFields>) {
+  if (!p.title) return "Please give it a name.";
+  if (p.fee_rupees < 0) return "Fee can't be negative.";
+  if (p.age_min && p.age_max && p.age_min > p.age_max) return "Minimum age is more than maximum age.";
+  if (p.start_date && p.end_date && p.start_date > p.end_date) return "End date is before the start date.";
+  if (p.seats !== null && p.seats < 1) return "Seats must be at least 1, or leave it empty for no limit.";
+  return null;
+}
+
+export async function createProgram(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase, coach } = await requireCoach();
+  const fields = programFields(form);
+  const err = validateProgram(fields);
+  if (err) return { error: err };
+  const { data, error } = await supabase
+    .from("programs")
+    .insert({ ...fields, coach_id: coach.id, slug: slugify(`${fields.activity || fields.title} ${fields.society}`) })
+    .select("id")
+    .single();
+  if (error) return { error: error.message };
+  revalidatePath("/coach");
+  redirect(`/coach/programs/${data.id}`);
+}
+
+export async function updateProgram(id: string, _: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireCoach();
+  const fields = programFields(form);
+  const err = validateProgram(fields);
+  if (err) return { error: err };
+  const { error } = await supabase.from("programs").update(fields).eq("id", id);
+  if (error) return { error: error.message };
+  revalidatePath(`/coach/programs/${id}`);
+  redirect(`/coach/programs/${id}`);
+}
+
+export async function setPaymentStatus(form: FormData) {
+  const { supabase } = await requireCoach();
+  const id = str(form, "enrollment_id");
+  const status = str(form, "status");
+  if (!["unpaid", "paid"].includes(status)) return;
+  await supabase
+    .from("enrollments")
+    .update({ payment_status: status, paid_at: status === "paid" ? new Date().toISOString() : null })
+    .eq("id", id);
+  revalidatePath(`/coach/programs/${str(form, "program_id")}`);
+}
+
+export async function setEnrollmentStatus(form: FormData) {
+  const { supabase } = await requireCoach();
+  const status = str(form, "status");
+  if (!["active", "cancelled"].includes(status)) return;
+  await supabase.from("enrollments").update({ status }).eq("id", str(form, "enrollment_id"));
+  revalidatePath(`/coach/programs/${str(form, "program_id")}`);
+}
+
+export async function saveAttendance(programId: string, day: string, form: FormData) {
+  const { supabase } = await requireCoach();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+  const ids = form.getAll("enrollment_id").map(String);
+  const present = new Set(form.getAll("present").map(String));
+  const rows = ids.map((enrollment_id) => ({
+    enrollment_id,
+    program_id: programId,
+    day,
+    present: present.has(enrollment_id),
+  }));
+  if (rows.length) await supabase.from("attendance").upsert(rows, { onConflict: "enrollment_id,day" });
+  revalidatePath(`/coach/programs/${programId}/attendance`);
+  redirect(`/coach/programs/${programId}/attendance?day=${day}&saved=1`);
+}

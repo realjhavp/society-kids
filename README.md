@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Society Kids
 
-## Getting Started
+A mobile-first web app (PWA) for coaches who run paid kids' batches and camps inside gated communities.
 
-First, run the development server:
+- **Coach** signs in with Google, adds their UPI ID, creates a batch or camp and shares one link in the society WhatsApp group.
+- **Parents** open the link, register their child (no login) and pay by UPI straight to the coach. They get a private link to check status.
+- **Coach** sees the roster with paid / says-paid / unpaid status, confirms payments, takes one-tap attendance and sends WhatsApp reminders with prefilled messages.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Everything runs on free tiers: Supabase (database + auth) and Vercel (hosting). No payment gateway fees: UPI goes directly to the coach, who confirms receipt.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js 16 (App Router, Server Actions), TypeScript, Tailwind CSS 4, Supabase (`@supabase/ssr`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Set up (about 15 minutes)
 
-## Learn More
+1. **Supabase project.** Create a free project at supabase.com. In *SQL Editor*, run `supabase/migrations/0001_init.sql`.
+2. **Google sign-in.** In Google Cloud Console create an OAuth client (Web application). Add `https://YOUR-PROJECT.supabase.co/auth/v1/callback` as an authorised redirect URI. In Supabase, go to *Authentication > Sign In / Providers > Google*, enable it and paste the client ID and secret.
+3. **Redirect URLs.** In Supabase *Authentication > URL Configuration*, set Site URL to your app URL and add `http://localhost:3000/**` and `https://YOUR-APP.vercel.app/**` to the redirect allow list.
+4. **Env vars.** Copy `.env.example` to `.env.local` and fill in the URL and publishable (anon) key from *Project Settings > API*.
+5. **Run.** `npm install && npm run dev`, then open http://localhost:3000.
+6. **Deploy.** Import the repo on vercel.com and add the same env vars.
 
-To learn more about Next.js, take a look at the following resources:
+## How data access works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Coaches only see their own programs, enrollments and attendance (Postgres row-level security).
+- Parents never sign in. Public pages call four `SECURITY DEFINER` functions: `get_public_program`, `register_child` (enforces seat limits and open/closed), `get_registration` and `claim_payment`, keyed by an unguessable per-registration token.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Routes
 
-## Deploy on Vercel
+| Route | Who | What |
+| --- | --- | --- |
+| `/` | anyone | Landing page |
+| `/login` | coach | Google sign-in |
+| `/coach` | coach | Dashboard of batches and camps |
+| `/coach/profile` | coach | Name, WhatsApp number, UPI ID |
+| `/coach/programs/new`, `/[id]/edit` | coach | Create or edit a batch or camp |
+| `/coach/programs/[id]` | coach | Share link, roster, payments, WhatsApp |
+| `/coach/programs/[id]/attendance` | coach | One-tap attendance by date |
+| `/p/[slug]` | parent | Public sign-up page |
+| `/r/[token]` | parent | Private registration page: pay by UPI, mark as paid |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Roadmap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Monthly fee cycles for regular batches (track payment per month)
+- Waitlist when a batch is full
+- Coach-facing reports (attendance %, monthly collections)
+- Native Android and iOS apps (wrap the PWA with Capacitor first)
