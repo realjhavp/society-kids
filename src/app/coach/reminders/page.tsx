@@ -21,9 +21,26 @@ export default async function RemindersPage() {
       <div>
         <Link href="/coach" className="back-link">← All batches</Link>
         <h1 className="mt-1 text-2xl font-bold">Fees due</h1>
-        <p className="text-sm text-stone-600">
-          {unpaid.length === 0 ? "Nobody owes anything right now 🎉" : `${unpaid.length} unpaid · ${rupees(total)} outstanding`}
-        </p>
+        {unpaid.length === 0 && toConfirm.length === 0 ? (
+          <div className="card mt-3 space-y-1 bg-green-50 text-center ring-green-200">
+            <p className="float inline-block text-4xl">🎉</p>
+            <p className="font-display text-xl font-semibold text-green-900">Everyone has paid!</p>
+            <p className="text-sm text-green-800">Nothing to chase. Enjoy your class.</p>
+          </div>
+        ) : (
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="rounded-3xl bg-amber-100 p-4 text-amber-900">
+              <p className="text-xs font-bold">💸 Outstanding</p>
+              <p className="font-display text-2xl font-bold">{rupees(total)}</p>
+              <p className="text-xs font-bold">{unpaid.length} unpaid</p>
+            </div>
+            <div className="rounded-3xl bg-brand-100 p-4 text-brand-800">
+              <p className="text-xs font-bold">⏳ To confirm</p>
+              <p className="font-display text-2xl font-bold">{toConfirm.length}</p>
+              <p className="text-xs font-bold">say they&apos;ve paid</p>
+            </div>
+          </div>
+        )}
       </div>
 
       {toConfirm.length > 0 && (

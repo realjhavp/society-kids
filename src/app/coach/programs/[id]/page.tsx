@@ -8,6 +8,7 @@ import { ordinal, reminderText } from "@/lib/messages";
 import { CopyButton } from "@/components/copy-button";
 import { Progress } from "@/components/progress";
 import { setEnrollmentStatus, setPaymentStatus, startProgram } from "../../actions";
+import { activityEmoji } from "@/lib/site";
 
 const PAY_BADGE = {
   unpaid: "bg-red-100 text-red-800",
@@ -61,8 +62,11 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
     <div className="space-y-5">
       <div>
         <Link href="/coach" className="back-link">← All batches</Link>
-        <h1 className="mt-1 text-2xl font-bold">{program.title}</h1>
-        <p className="text-sm text-stone-600">
+        <div className="mt-1 flex items-center gap-3">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-100 to-amber-100 text-3xl shadow-sm">{activityEmoji(program.activity, program.title)}</span>
+          <h1 className="text-2xl leading-tight font-bold">{program.title}</h1>
+        </div>
+        <p className="mt-2 text-sm text-stone-600">
           {[program.kind === "camp" ? "Camp" : "Batch", program.society, program.schedule, feeLabel(program.fee_rupees, program.fee_period)]
             .filter(Boolean)
             .join(" · ")}
@@ -99,7 +103,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       )}
 
       <section className="card space-y-3">
-        <h2 className="font-semibold">Share the sign-up link</h2>
+        <h2 className="font-semibold">🔗 Share the sign-up link</h2>
         <p className="break-all rounded-lg bg-stone-100 p-2 text-sm">{link}</p>
         <div className="grid gap-2 min-[400px]:grid-cols-2">
           <a href={whatsappLink(shareText)} target="_blank" rel="noreferrer" className="btn-whatsapp">💬 Share on WhatsApp</a>
@@ -109,9 +113,9 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
 
       {!gathering && (
       <div className="grid grid-cols-3 gap-2 text-center">
-        <Stat label="Kids" value={`${active.length}${program.seats ? `/${program.seats}` : ""}`} />
-        <Stat label={monthly ? `Paid · ${monthLabel(period)}` : "Paid"} value={`${paidCount}/${due.length}`} />
-        <Stat label="Collected" value={rupees(collected)} />
+        <Stat icon="👧" label="Kids" value={`${active.length}${program.seats ? `/${program.seats}` : ""}`} />
+        <Stat icon="✅" label={monthly ? `Paid · ${monthLabel(period)}` : "Paid"} value={`${paidCount}/${due.length}`} />
+        <Stat icon="💰" label="Collected" value={rupees(collected)} />
       </div>
       )}
 
@@ -132,7 +136,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       </div>
 
       <section className="space-y-2">
-        <h2 className="font-semibold">Kids ({active.length})</h2>
+        <h2 className="font-semibold">👧 Kids ({active.length})</h2>
         {active.length === 0 && <p className="text-sm text-stone-500">No one has registered yet. Share the link above.</p>}
         <ul className="space-y-2">
           {active.map((e) => (
@@ -172,9 +176,10 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <div className="card px-2 py-3">
+      <p className="text-base leading-none">{icon}</p>
       <p className="text-lg font-bold leading-tight">{value}</p>
       <p className="mt-0.5 text-xs leading-tight text-stone-500">{label}</p>
     </div>

@@ -28,7 +28,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
     <div className="space-y-4">
       <div>
         <Link href={`/coach/programs/${id}`} className="back-link">← {program.title}</Link>
-        <h1 className="mt-1 text-2xl font-bold">Attendance</h1>
+        <h1 className="mt-1 text-2xl font-bold">🙋 Attendance</h1>
       </div>
 
       <form className="flex items-end gap-2">
@@ -39,7 +39,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
         <button className="btn-secondary">Go</button>
       </form>
 
-      {saved && <p className="rounded-xl bg-green-50 p-3 text-sm text-green-800">Saved attendance for {dateLabel(day)}.</p>}
+      {saved && <p className="rounded-2xl bg-green-50 p-3 text-sm font-bold text-green-800 ring-1 ring-green-200">✅ Saved attendance for {dateLabel(day)}.</p>}
 
       {kids.length === 0 ? (
         <p className="text-sm text-stone-500">No kids registered yet.</p>
@@ -52,6 +52,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
                 <input type="hidden" name="enrollment_id" value={k.id} />
                 <label className="card flex cursor-pointer items-center gap-3 has-[:checked]:bg-green-50 has-[:checked]:ring-green-300">
                   <input type="checkbox" name="present" value={k.id} defaultChecked={marked.get(k.id) ?? true} className="size-6 accent-green-600" />
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">{k.child_name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
                   <span className="font-medium">{k.child_name}</span>
                   <span className="ml-auto text-xs text-stone-500">{k.flat}</span>
                 </label>

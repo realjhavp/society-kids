@@ -43,10 +43,11 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
 
   return (
     <div className="mx-auto max-w-lg space-y-5 px-4 py-6">
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-400 via-brand-500 to-amber-400 p-6 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-500 via-brand-400 to-amber-300 p-6 text-white shadow-lg shadow-brand-900/20">
         <span className="pointer-events-none absolute -right-6 -bottom-8 text-[9rem] leading-none opacity-25 select-none">{emoji}</span>
+        <div className="dots pointer-events-none absolute inset-0 opacity-20" />
         <span className="badge bg-white/25 text-white backdrop-blur">{p.kind === "camp" ? "🏕️ Camp" : "📆 Regular batch"}{p.activity ? ` · ${p.activity}` : ""}</span>
-        <p className="mt-4 text-5xl">{emoji}</p>
+        <p className="float mt-4 inline-block text-5xl">{emoji}</p>
         <h1 className="mt-2 text-3xl font-bold">{p.title}</h1>
         <p className="mt-1 font-bold text-white/90">with {p.coach_name}</p>
         <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -95,7 +96,34 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
         </ul>
       )}
 
-      {p.description && <p className="card whitespace-pre-line text-stone-700">{p.description}</p>}
+      {p.description && (
+        <section className="card space-y-2">
+          <h2 className="text-lg font-semibold">What kids will do</h2>
+          <p className="whitespace-pre-line text-stone-700">{p.description}</p>
+        </section>
+      )}
+
+      <section className="card flex items-center gap-4">
+        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-pine-600 font-display text-xl font-bold text-white ring-4 ring-brand-100">
+          {p.coach_name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold uppercase tracking-wide text-stone-400">Your coach</p>
+          <p className="font-display text-lg font-semibold">{p.coach_name}</p>
+          <p className="text-sm text-stone-500">You pay {p.coach_name.split(" ")[0]} directly. No middleman.</p>
+        </div>
+        {p.coach_phone && (
+          <a
+            href={whatsappLink(`Hi ${p.coach_name}, I have a question about ${p.title}. `, p.coach_phone)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Ask ${p.coach_name} on WhatsApp`}
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-green-500 text-xl text-white shadow-md transition active:scale-95"
+          >
+            💬
+          </a>
+        )}
+      </section>
 
       {!p.is_open ? (
         <p className="card bg-stone-100 text-center font-bold">Registrations are closed.</p>

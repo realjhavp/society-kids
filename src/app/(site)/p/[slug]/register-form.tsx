@@ -8,6 +8,7 @@ export function RegisterForm({ slug, cta = "Register and pay" }: { slug: string;
   const [state, action] = useActionState(registerChild.bind(null, slug), {});
   return (
     <form action={action} className="card space-y-4">
+      <p className="flex items-center gap-2 text-sm font-bold text-brand-700"><span className="grid size-7 place-items-center rounded-full bg-brand-100">👧</span> About your child</p>
       <div className="grid grid-cols-3 gap-3">
         <div className="col-span-2">
           <label className="label" htmlFor="child_name">Child&apos;s name</label>
@@ -18,6 +19,7 @@ export function RegisterForm({ slug, cta = "Register and pay" }: { slug: string;
           <input id="child_age" name="child_age" type="number" min={1} max={18} className="input" />
         </div>
       </div>
+      <p className="flex items-center gap-2 border-t border-stone-100 pt-4 text-sm font-bold text-brand-700"><span className="grid size-7 place-items-center rounded-full bg-brand-100">🙋</span> About you</p>
       <div>
         <label className="label" htmlFor="parent_name">Your name</label>
         <input id="parent_name" name="parent_name" className="input" required maxLength={80} />
@@ -36,6 +38,7 @@ export function RegisterForm({ slug, cta = "Register and pay" }: { slug: string;
       </div>
       {state.error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{state.error}</p>}
       <SubmitButton>{cta}</SubmitButton>
+      <p className="text-center text-xs text-stone-500">🔒 Only your coach sees these details.</p>
     </form>
   );
 }

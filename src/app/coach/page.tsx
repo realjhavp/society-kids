@@ -6,6 +6,12 @@ import { defaultPeriod, isDue, isGathering, monthLabel } from "@/lib/fees";
 import { Progress } from "@/components/progress";
 import type { Enrollment } from "@/lib/types";
 import { activityEmoji } from "@/lib/site";
+import { SocietyScene } from "@/components/society-scene";
+
+function greeting() {
+  const h = Number(new Intl.DateTimeFormat("en-IN", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date()));
+  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+}
 
 export default async function CoachHome() {
   const { supabase, coach } = await requireCoach();
@@ -21,23 +27,25 @@ export default async function CoachHome() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <p className="text-sm font-bold text-brand-600">Coach dashboard</p>
-        <h1 className="text-3xl font-bold">Hi {coach.name.split(" ")[0] || "coach"} 👋</h1>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        {[
-          { n: programs.filter((p) => p.is_open).length, label: "Open batches", tint: "bg-brand-100 text-brand-800" },
-          { n: enrollments.length, label: "Kids enrolled", tint: "bg-pine-100 text-pine-800" },
-          { n: unpaidNow + toConfirm, label: "Fees pending", tint: "bg-amber-100 text-amber-900" },
-        ].map((s) => (
-          <div key={s.label} className={`rounded-3xl p-3 sm:p-4 ${s.tint}`}>
-            <p className="font-display text-3xl font-bold">{s.n}</p>
-            <p className="text-xs leading-tight font-bold">{s.label}</p>
-          </div>
-        ))}
-      </div>
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-pine-700 via-pine-600 to-brand-500 p-5 text-white shadow-lg sm:p-6">
+        <div className="pointer-events-none absolute -top-10 -right-10 size-40 rounded-full bg-amber-300/30 blur-2xl" />
+        <div className="dots pointer-events-none absolute inset-0 opacity-15" />
+        <p className="relative text-sm font-bold text-brand-100">{greeting()},</p>
+        <h1 className="relative text-3xl font-bold">Coach {coach.name.split(" ")[0] || ""} <span className="float inline-block">👋</span></h1>
+        <div className="relative mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+          {[
+            { n: programs.filter((p) => p.is_open).length, label: "Open batches", icon: "📚" },
+            { n: enrollments.length, label: "Kids enrolled", icon: "👧" },
+            { n: unpaidNow + toConfirm, label: "Fees pending", icon: "💸" },
+          ].map((s) => (
+            <div key={s.label} className="rounded-2xl bg-white/15 p-3 ring-1 ring-white/20 backdrop-blur">
+              <p className="text-lg leading-none">{s.icon}</p>
+              <p className="mt-1 font-display text-3xl font-bold">{s.n}</p>
+              <p className="text-xs leading-tight font-bold text-white/85">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {needsProfile && (
         <Link href="/coach/profile" className="card block bg-amber-50 ring-amber-200">
@@ -60,10 +68,11 @@ export default async function CoachHome() {
       <Link href="/coach/programs/new" className="btn-primary w-full py-3.5 text-base">＋ New batch or camp</Link>
 
       {programs.length === 0 ? (
-        <div className="card space-y-2 py-10 text-center">
-          <p className="text-5xl">🌱</p>
-          <p className="font-display text-xl font-semibold">No batches yet</p>
-          <p className="text-sm text-stone-500">Create one and share the link in your society group.</p>
+        <div className="card space-y-2 overflow-hidden px-0 pt-10 pb-0 text-center">
+          <p className="float text-5xl">🌱</p>
+          <p className="font-display text-xl font-semibold">Your first batch starts here</p>
+          <p className="px-6 text-sm text-stone-500">Create one, share the link in your society group, and watch the sign-ups roll in.</p>
+          <SocietyScene className="mt-4 h-24 w-full" />
         </div>
       ) : (
         <ul className="space-y-3">
