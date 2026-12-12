@@ -27,7 +27,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
   return (
     <div className="space-y-4">
       <div>
-        <Link href={`/coach/programs/${id}`} className="text-sm text-slate-500">← {program.title}</Link>
+        <Link href={`/coach/programs/${id}`} className="text-sm text-stone-500">← {program.title}</Link>
         <h1 className="mt-1 text-2xl font-bold">Attendance</h1>
       </div>
 
@@ -42,10 +42,10 @@ export default async function AttendancePage({ params, searchParams }: PageProps
       {saved && <p className="rounded-xl bg-green-50 p-3 text-sm text-green-800">Saved attendance for {dateLabel(day)}.</p>}
 
       {kids.length === 0 ? (
-        <p className="text-sm text-slate-500">No kids registered yet.</p>
+        <p className="text-sm text-stone-500">No kids registered yet.</p>
       ) : (
         <form action={saveAttendance.bind(null, id, day)} className="space-y-3">
-          <p className="text-sm text-slate-600">Tick the kids who came{isMarked ? "" : ". Everyone starts ticked"}.</p>
+          <p className="text-sm text-stone-600">Tick the kids who came{isMarked ? "" : ". Everyone starts ticked"}.</p>
           <ul className="space-y-2">
             {kids.map((k) => (
               <li key={k.id}>
@@ -53,7 +53,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
                 <label className="card flex cursor-pointer items-center gap-3 has-[:checked]:bg-green-50 has-[:checked]:ring-green-300">
                   <input type="checkbox" name="present" value={k.id} defaultChecked={marked.get(k.id) ?? true} className="size-6 accent-green-600" />
                   <span className="font-medium">{k.child_name}</span>
-                  <span className="ml-auto text-xs text-slate-500">{k.flat}</span>
+                  <span className="ml-auto text-xs text-stone-500">{k.flat}</span>
                 </label>
               </li>
             ))}

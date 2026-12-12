@@ -4,6 +4,7 @@ import { dateLabel, feeLabel } from "@/lib/format";
 import { loadDues } from "@/lib/dues";
 import { defaultPeriod, isDue, monthLabel } from "@/lib/fees";
 import type { Enrollment } from "@/lib/types";
+import { activityEmoji } from "@/lib/site";
 
 export default async function CoachHome() {
   const { supabase, coach } = await requireCoach();
@@ -19,19 +20,35 @@ export default async function CoachHome() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold">Hi {coach.name.split(" ")[0] || "coach"} 👋</h1>
+      <div>
+        <p className="text-sm font-bold text-brand-600">Coach dashboard</p>
+        <h1 className="text-3xl font-bold">Hi {coach.name.split(" ")[0] || "coach"} 👋</h1>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3">
+        {[
+          { n: programs.filter((p) => p.is_open).length, label: "Open batches", tint: "bg-brand-100 text-brand-800" },
+          { n: enrollments.length, label: "Kids enrolled", tint: "bg-teal-100 text-teal-800" },
+          { n: unpaidNow + toConfirm, label: "Fees pending", tint: "bg-amber-100 text-amber-900" },
+        ].map((s) => (
+          <div key={s.label} className={`rounded-3xl p-4 ${s.tint}`}>
+            <p className="font-display text-3xl font-bold">{s.n}</p>
+            <p className="text-xs font-bold">{s.label}</p>
+          </div>
+        ))}
+      </div>
 
       {needsProfile && (
         <Link href="/coach/profile" className="card block bg-amber-50 ring-amber-200">
           <p className="font-semibold">Add your UPI ID and WhatsApp number</p>
-          <p className="text-sm text-slate-600">Parents need these to pay you and reach you. Tap to finish setup.</p>
+          <p className="text-sm text-stone-600">Parents need these to pay you and reach you. Tap to finish setup.</p>
         </Link>
       )}
 
       {(unpaidNow > 0 || toConfirm > 0) && (
-        <Link href="/coach/reminders" className="card block bg-indigo-50 ring-indigo-200">
+        <Link href="/coach/reminders" className="card block bg-brand-50 ring-brand-200">
           <p className="font-semibold">💸 Fees to collect</p>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-stone-600">
             {unpaidNow > 0 && `${unpaidNow} unpaid. Tap to send WhatsApp reminders.`}
             {unpaidNow > 0 && toConfirm > 0 && " "}
             {toConfirm > 0 && `${toConfirm} say they've paid and need your confirmation.`}
@@ -39,10 +56,14 @@ export default async function CoachHome() {
         </Link>
       )}
 
-      <Link href="/coach/programs/new" className="btn-primary w-full">+ New batch or camp</Link>
+      <Link href="/coach/programs/new" className="btn-primary w-full py-3.5 text-base">＋ New batch or camp</Link>
 
       {programs.length === 0 ? (
-        <p className="text-center text-sm text-slate-500">No batches yet. Create one and share the link in your society group.</p>
+        <div className="card space-y-2 py-10 text-center">
+          <p className="text-5xl">🌱</p>
+          <p className="font-display text-xl font-semibold">No batches yet</p>
+          <p className="text-sm text-stone-500">Create one and share the link in your society group.</p>
+        </div>
       ) : (
         <ul className="space-y-3">
           {programs.map((p) => {
@@ -54,20 +75,23 @@ export default async function CoachHome() {
             const claimed = open.filter((d) => d.claimed).length;
             return (
               <li key={p.id}>
-                <Link href={`/coach/programs/${p.id}`} className="card block space-y-1">
+                <Link href={`/coach/programs/${p.id}`} className="card flex gap-4 transition hover:-translate-y-0.5">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-100 to-amber-100 text-3xl">{activityEmoji(p.activity, p.title)}</span>
+                  <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-semibold">{p.title}</p>
-                    <span className={`badge ${p.is_open ? "bg-green-100 text-green-800" : "bg-slate-100 text-slate-600"}`}>
+                    <p className="font-display text-lg font-semibold">{p.title}</p>
+                    <span className={`badge ${p.is_open ? "bg-green-100 text-green-800" : "bg-stone-100 text-stone-600"}`}>
                       {p.is_open ? "Open" : "Closed"}
                     </span>
                   </div>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-stone-600">
                     {[p.society, p.schedule, p.start_date && `from ${dateLabel(p.start_date)}`].filter(Boolean).join(" · ")}
                   </p>
                   <p className="text-sm">
                     <b>{active.length}</b>{p.seats ? `/${p.seats}` : ""} kids · <b>{paid}</b>/{dueNow.length} paid{p.fee_period === "month" ? ` in ${monthLabel(period).split(" ")[0]}` : ""}
                     {claimed > 0 && <span className="text-amber-700"> · {claimed} to confirm</span>} · {feeLabel(p.fee_rupees, p.fee_period)}
                   </p>
+                  </div>
                 </Link>
               </li>
             );

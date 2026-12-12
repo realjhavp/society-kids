@@ -1,14 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
 }
 
-@utility card { @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-indigo-600 text-white hover:bg-indigo-700; }
-@utility btn-secondary { @apply btn bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50; }
-@utility btn-whatsapp { @apply btn bg-green-600 text-white hover:bg-green-700; }
-@utility label { @apply mb-1 block text-sm font-medium text-slate-700; }
-@utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200; }
-@utility badge { @apply inline-block rounded-full px-2 py-0.5 text-xs font-semibold; }
+@theme {
+  --color-brand-50: #fff5f1;
+  --color-brand-100: #ffe6dc;
+  --color-brand-200: #ffcbb8;
+  --color-brand-300: #ffa98a;
+  --color-brand-400: #ff8461;
+  --color-brand-500: #fb6a43;
+  --color-brand-600: #ea5129;
+  --color-brand-700: #c43f1d;
+  --color-brand-800: #9c341b;
+  --color-brand-900: #7e2e1b;
+  --color-cream: #fff8f1;
+}
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  ::selection { background: var(--color-brand-200); }
+}
+
+@utility card { @apply rounded-3xl bg-white p-5 shadow-[0_2px_0_0_rgba(120,80,40,0.06),0_8px_24px_-12px_rgba(120,80,40,0.18)] ring-1 ring-orange-100; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold transition active:scale-[0.97] disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-brand-500 text-white shadow-[0_3px_0_0_var(--color-brand-700)] hover:bg-brand-600; }
+@utility btn-secondary { @apply btn bg-white text-stone-800 ring-2 ring-stone-200 hover:bg-orange-50 hover:ring-brand-200; }
+@utility btn-sun { @apply btn bg-amber-300 text-stone-900 shadow-[0_3px_0_0_var(--color-amber-500)] hover:bg-amber-400; }
+@utility btn-whatsapp { @apply btn bg-green-600 text-white shadow-[0_3px_0_0_var(--color-green-800)] hover:bg-green-700; }
+@utility label { @apply mb-1 block text-sm font-bold text-stone-700; }
+@utility input { @apply w-full rounded-2xl border-2 border-stone-200 bg-white px-3.5 py-2.5 text-base outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100; }
+@utility badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold; }
+@utility link { @apply font-bold text-brand-600 underline-offset-4 hover:underline; }

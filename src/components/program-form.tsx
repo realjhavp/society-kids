@@ -14,11 +14,11 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
     <form action={formAction} className="space-y-4">
       <div className="grid grid-cols-2 gap-2">
         {(["batch", "camp"] as const).map((k) => (
-          <label key={k} className="card flex cursor-pointer items-center gap-2 has-[:checked]:ring-2 has-[:checked]:ring-indigo-500">
+          <label key={k} className="card flex cursor-pointer items-center gap-2 has-[:checked]:ring-2 has-[:checked]:ring-brand-500">
             <input type="radio" name="kind" value={k} defaultChecked={(p?.kind ?? "batch") === k} />
             <span>
               <span className="block font-semibold">{k === "batch" ? "Regular batch" : "Camp"}</span>
-              <span className="text-xs text-slate-500">{k === "batch" ? "Weekly classes, monthly fee" : "Fixed dates, one fee"}</span>
+              <span className="text-xs text-stone-500">{k === "batch" ? "Weekly classes, monthly fee" : "Fixed dates, one fee"}</span>
             </span>
           </label>
         ))}

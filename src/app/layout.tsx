@@ -1,23 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
+const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: { default: "Society Kids", template: "%s · Society Kids" },
-  description: "Run paid kids' batches and camps in your society: sign-ups, UPI payments and attendance.",
+  description: "Run paid kids' batches and camps in your society: sign-ups, UPI payments, attendance and WhatsApp updates.",
   appleWebApp: { capable: true, title: "Society Kids", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#4f46e5", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fb6a43", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full bg-slate-50 text-slate-900">
-        <main className="mx-auto w-full max-w-lg px-4 py-6">{children}</main>
-      </body>
+    <html lang="en-IN" className={`${nunito.variable} ${fredoka.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-cream text-stone-900">{children}</body>
     </html>
   );
 }

@@ -7,6 +7,7 @@ import { currentMonthIST, dueMonths, monthLabel, ONCE } from "@/lib/fees";
 import type { Registration, RegistrationPayment } from "@/lib/types";
 import { CopyButton } from "@/components/copy-button";
 import { ordinal } from "@/lib/messages";
+import { activityEmoji } from "@/lib/site";
 import { ClaimForm } from "./claim-form";
 
 export const metadata: Metadata = { title: "Your registration", robots: { index: false } };
@@ -46,27 +47,27 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
   }
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto max-w-lg space-y-5 px-4 py-6">
       {isNew && (
-        <p className="rounded-xl bg-green-50 p-3 text-sm text-green-800">
-          ✅ {r.child_name} is registered! Save this page. It&apos;s your link to pay{monthly ? " every month" : ""} and check status.
+        <p className="rounded-3xl bg-green-50 p-4 text-sm text-green-900 ring-1 ring-green-200">
+          🎉 {r.child_name} is registered! Save this page. It&apos;s your link to pay{monthly ? " every month" : ""} and check status.
         </p>
       )}
 
-      <div>
-        <p className="text-sm text-slate-500">Registration for {r.child_name}</p>
-        <h1 className="text-2xl font-bold">{r.program_title}</h1>
-        <p className="text-sm text-slate-600">
+      <div className="rounded-[2rem] bg-gradient-to-br from-teal-600 to-teal-500 p-6 text-white shadow-lg">
+        <p className="text-sm font-bold text-teal-50">Registration for {r.child_name}</p>
+        <h1 className="mt-1 text-3xl font-bold">{activityEmoji(r.program_title)} {r.program_title}</h1>
+        <p className="mt-2 text-sm text-teal-50">
           {[r.society, r.venue, r.schedule, r.start_date && `from ${dateLabel(r.start_date)}`].filter(Boolean).join(" · ")}
         </p>
-        <p className="text-sm text-slate-600">
+        <p className="mt-1 text-sm font-bold">
           {feeLabel(r.fee_rupees, r.fee_period)}
           {monthly && `, due by the ${ordinal(r.fee_due_day)} of each month`}
         </p>
       </div>
 
       {r.status === "cancelled" ? (
-        <p className="card bg-slate-100">This registration was cancelled. Please contact {r.coach_name} if this is a mistake.</p>
+        <p className="card bg-stone-100">This registration was cancelled. Please contact {r.coach_name} if this is a mistake.</p>
       ) : !toPay ? (
         <p className="card bg-green-50 font-semibold text-green-800">
           {periods.some((p) => statusOf(p) === "claimed")
@@ -76,11 +77,11 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
       ) : canPayUpi ? (
         <section className="card space-y-4">
           <div className="flex items-baseline justify-between">
-            <h2 className="font-semibold">Pay {rupees(r.fee_rupees)}</h2>
-            <span className="text-sm text-slate-500">{toPay === ONCE ? "One-time fee" : monthLabel(toPay)}</span>
+            <h2 className="text-2xl font-semibold">Pay {rupees(r.fee_rupees)}</h2>
+            <span className="text-sm text-stone-500">{toPay === ONCE ? "One-time fee" : monthLabel(toPay)}</span>
           </div>
-          <a href={pay} className="btn-primary w-full">Pay with any UPI app</a>
-          <div className="space-y-2 text-center text-sm text-slate-600">
+          <a href={pay} className="btn-primary w-full py-4 text-base">Pay with any UPI app</a>
+          <div className="space-y-2 text-center text-sm text-stone-600">
             <p>On a computer? Scan with your phone:</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={qr} alt="UPI QR code" className="mx-auto size-48" />
@@ -89,7 +90,7 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
               <CopyButton text={r.upi_id} label="Copy" className="btn-secondary px-2 py-1" />
             </div>
           </div>
-          <hr className="border-slate-200" />
+          <hr className="border-stone-200" />
           <ClaimForm token={token} period={toPay} />
         </section>
       ) : (
@@ -98,8 +99,8 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
 
       {monthly && periods.length > 0 && r.status !== "cancelled" && (
         <section className="card space-y-2">
-          <h2 className="font-semibold">Fee history</h2>
-          <ul className="divide-y divide-slate-100 text-sm">
+          <h2 className="text-xl font-semibold">Fee history</h2>
+          <ul className="divide-y divide-stone-100 text-sm">
             {periods.map((p) => {
               const s = statusOf(p);
               return (

@@ -9,7 +9,7 @@ export default async function ProfilePage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Your profile</h1>
-      <p className="text-sm text-slate-600">Parents pay straight to this UPI ID. Your number is shown so they can reach you.</p>
+      <p className="text-sm text-stone-600">Parents pay straight to this UPI ID. Your number is shown so they can reach you.</p>
       <ProfileForm coach={coach} />
     </div>
   );
