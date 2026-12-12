@@ -1,5 +1,7 @@
 # Society Kids
 
+Live at **https://societykids.in**.
+
 A mobile-first web app (PWA) for coaches who run paid kids' batches and camps inside gated communities.
 
 - **Coach** signs in with Google, adds their UPI ID, creates a batch or camp and shares one link in the society WhatsApp group.
