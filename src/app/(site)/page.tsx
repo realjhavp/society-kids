@@ -4,9 +4,9 @@ const FEATURES = [
   { icon: "🔗", tint: "bg-brand-100", title: "One sign-up link", text: "Every batch or camp gets its own page with schedule, fee and seats left. Share it in the society group." },
   { icon: "✋", tint: "bg-amber-100", title: "Starts at 5 kids", text: "Not sure there's demand? Open an interest list. The batch starts on its own once enough kids join, and nobody pays until then." },
   { icon: "💸", tint: "bg-green-100", title: "100% of fees, straight to you", text: "Parents pay from any UPI app directly into your account. No payment gateway, no commission, ever." },
-  { icon: "📅", tint: "bg-teal-100", title: "Monthly fees, sorted", text: "See who has paid this month at a glance and send a polite reminder in one tap." },
+  { icon: "📅", tint: "bg-pine-100", title: "Monthly fees, sorted", text: "See who has paid this month at a glance and send a polite reminder in one tap." },
   { icon: "🙋", tint: "bg-sky-100", title: "One-tap attendance", text: "Tick off kids as they arrive. No registers, no spreadsheets." },
-  { icon: "💬", tint: "bg-teal-100", title: "WhatsApp-ready messages", text: "Ready-made reminders and updates open straight in WhatsApp, to one parent or the whole group." },
+  { icon: "💬", tint: "bg-pine-100", title: "WhatsApp-ready messages", text: "Ready-made reminders and updates open straight in WhatsApp, to one parent or the whole group." },
   { icon: "🤝", tint: "bg-rose-100", title: "Your parents stay yours", text: "We're not a marketplace. We never list you next to other coaches or contact your parents. Nothing to install for them either." },
 ];
 
@@ -39,10 +39,10 @@ export default function Home() {
       </section>
 
       {/* Activities strip */}
-      <section className="border-y border-orange-100 bg-white/70 py-4">
+      <section className="border-y border-stone-200 bg-white/70 py-4">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-2 px-4">
           {ACTIVITIES.map((a) => (
-            <span key={a} className="rounded-full bg-cream px-3 py-1 text-sm font-bold text-stone-700 ring-1 ring-orange-100">{a}</span>
+            <span key={a} className="rounded-full bg-cream px-3 py-1 text-sm font-bold text-stone-700 ring-1 ring-stone-200">{a}</span>
           ))}
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function Home() {
 
       {/* Steps */}
       <section className="mx-auto max-w-5xl px-4 pb-14">
-        <div className="rounded-[2rem] bg-teal-700 px-6 py-10 text-white sm:px-10">
+        <div className="rounded-[2rem] bg-pine-700 px-6 py-10 text-white sm:px-10">
           <h2 className="text-3xl font-bold">Up and running in 5 minutes</h2>
           <ol className="mt-6 grid gap-5 sm:grid-cols-3">
             {[
@@ -100,7 +100,7 @@ export default function Home() {
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amber-300 font-display text-lg font-bold text-stone-900">{i + 1}</span>
                 <div>
                   <p className="font-display text-lg font-semibold">{t}</p>
-                  <p className="text-sm text-teal-50/90">{d}</p>
+                  <p className="text-sm text-pine-50/90">{d}</p>
                 </div>
               </li>
             ))}
@@ -123,8 +123,8 @@ export default function Home() {
 function PhonePreview() {
   return (
     <div className="relative mx-auto w-full max-w-xs">
-      <div className="absolute -top-4 -left-6 rotate-[-8deg] rounded-2xl bg-white px-3 py-2 text-sm font-bold shadow-lg ring-1 ring-orange-100">✅ Aarav paid ₹1,500</div>
-      <div className="absolute -right-4 bottom-16 z-10 rotate-[6deg] rounded-2xl bg-white px-3 py-2 text-sm font-bold shadow-lg ring-1 ring-orange-100">🎟️ 3 seats left</div>
+      <div className="absolute -top-4 -left-6 rotate-[-8deg] rounded-2xl bg-white px-3 py-2 text-sm font-bold shadow-lg ring-1 ring-stone-200">✅ Aarav paid ₹1,500</div>
+      <div className="absolute -right-4 bottom-16 z-10 rotate-[6deg] rounded-2xl bg-white px-3 py-2 text-sm font-bold shadow-lg ring-1 ring-stone-200">🎟️ 3 seats left</div>
       <div className="rounded-[2.5rem] bg-stone-900 p-3 shadow-2xl">
         <div className="space-y-3 rounded-[2rem] bg-cream p-4">
           <div className="rounded-3xl bg-gradient-to-br from-brand-400 to-amber-300 p-4 text-white">
@@ -132,7 +132,7 @@ function PhonePreview() {
             <p className="mt-2 font-display text-xl font-semibold">Chess for Beginners</p>
             <p className="text-sm text-white/90">by Coach Priya</p>
           </div>
-          <ul className="space-y-1.5 rounded-2xl bg-white p-3 text-xs text-stone-700 ring-1 ring-orange-100">
+          <ul className="space-y-1.5 rounded-2xl bg-white p-3 text-xs text-stone-700 ring-1 ring-stone-200">
             <li>🏢 Green Meadows, Clubhouse</li>
             <li>🗓️ Sat &amp; Sun, 5 to 6 pm</li>
             <li>👧 Ages 6 to 12</li>

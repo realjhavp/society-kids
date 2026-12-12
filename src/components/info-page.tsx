@@ -1,7 +1,7 @@
 export function InfoPage({ emoji, title, intro, children }: { emoji: string; title: string; intro?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-b from-brand-50 to-cream">
+      <section className="relative overflow-hidden border-b border-stone-200 bg-gradient-to-b from-brand-50 to-cream">
         <div className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-amber-200/50 blur-3xl" />
         <div className="relative mx-auto max-w-3xl px-4 py-12 text-center">
           <p className="text-5xl">{emoji}</p>

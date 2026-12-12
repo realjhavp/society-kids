@@ -29,7 +29,7 @@ export default async function CoachHome() {
       <div className="grid grid-cols-3 gap-3">
         {[
           { n: programs.filter((p) => p.is_open).length, label: "Open batches", tint: "bg-brand-100 text-brand-800" },
-          { n: enrollments.length, label: "Kids enrolled", tint: "bg-teal-100 text-teal-800" },
+          { n: enrollments.length, label: "Kids enrolled", tint: "bg-pine-100 text-pine-800" },
           { n: unpaidNow + toConfirm, label: "Fees pending", tint: "bg-amber-100 text-amber-900" },
         ].map((s) => (
           <div key={s.label} className={`rounded-3xl p-4 ${s.tint}`}>

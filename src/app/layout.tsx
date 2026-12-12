@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Society Kids", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#fb6a43", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#368727", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

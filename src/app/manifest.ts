@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Kids' batches and camps in your society",
     start_url: "/coach",
     display: "standalone",
-    background_color: "#fff8f1",
-    theme_color: "#fb6a43",
+    background_color: "#f7f7f5",
+    theme_color: "#368727",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

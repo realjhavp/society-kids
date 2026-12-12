@@ -19,7 +19,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           </div>
           {error && <p className="rounded-2xl bg-red-50 p-3 text-sm text-red-700">Sign in didn&apos;t work. Please try again.</p>}
           <GoogleButton />
-          <p className="rounded-2xl bg-teal-50 p-3 text-sm text-teal-900">
+          <p className="rounded-2xl bg-pine-50 p-3 text-sm text-pine-900">
             👪 <b>Parents:</b> you don&apos;t need to sign in. Just use the link your coach shared.
           </p>
         </div>

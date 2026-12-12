@@ -25,7 +25,7 @@ const PARENT = [
 
 function Steps({ steps, color }: { steps: typeof COACH; color: string }) {
   return (
-    <ol className="relative space-y-4 border-l-4 border-dashed border-orange-200 pl-6">
+    <ol className="relative space-y-4 border-l-4 border-dashed border-stone-200 pl-6">
       {steps.map((s, i) => (
         <li key={s.title} className="card relative">
           <span className={`absolute top-5 -left-[2.65rem] grid size-8 place-items-center rounded-full font-display text-sm font-bold text-white ${color}`}>{i + 1}</span>
@@ -47,7 +47,7 @@ export default function HowItWorks() {
         </section>
         <section className="space-y-5">
           <h2 className="text-2xl font-semibold">For parents</h2>
-          <Steps steps={PARENT} color="bg-teal-600" />
+          <Steps steps={PARENT} color="bg-pine-600" />
         </section>
         <div className="card bg-amber-50 text-center ring-amber-200">
           <p className="font-display text-xl font-semibold">Ready to try it?</p>

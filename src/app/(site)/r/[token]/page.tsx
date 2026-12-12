@@ -60,10 +60,10 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
         </p>
       )}
 
-      <div className="rounded-[2rem] bg-gradient-to-br from-teal-600 to-teal-500 p-6 text-white shadow-lg">
-        <p className="text-sm font-bold text-teal-50">Registration for {r.child_name}</p>
+      <div className="rounded-[2rem] bg-gradient-to-br from-pine-600 to-pine-500 p-6 text-white shadow-lg">
+        <p className="text-sm font-bold text-pine-50">Registration for {r.child_name}</p>
         <h1 className="mt-1 text-3xl font-bold">{activityEmoji(r.program_title)} {r.program_title}</h1>
-        <p className="mt-2 text-sm text-teal-50">
+        <p className="mt-2 text-sm text-pine-50">
           {[r.society, r.venue, r.schedule, r.start_date && `from ${dateLabel(r.start_date)}`].filter(Boolean).join(" · ")}
         </p>
         <p className="mt-1 text-sm font-bold">

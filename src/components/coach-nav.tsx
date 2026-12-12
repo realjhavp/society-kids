@@ -26,7 +26,7 @@ function TopNav({ path }: { path: string }) {
         <Link
           key={i.href}
           href={i.href}
-          className={`rounded-xl px-3 py-2 ${i.match(path) ? "bg-brand-100 text-brand-700" : "text-stone-600 hover:bg-orange-100/60"}`}
+          className={`rounded-xl px-3 py-2 ${i.match(path) ? "bg-brand-100 text-brand-700" : "text-stone-600 hover:bg-stone-100/60"}`}
         >
           {i.label}
         </Link>
@@ -45,7 +45,7 @@ function BottomNavLive() {
 
 function BottomNav({ path }: { path: string }) {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-orange-100 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
       <ul className="mx-auto grid max-w-lg grid-cols-4">
         {ITEMS.map((i) => {
           const on = i.match(path);
