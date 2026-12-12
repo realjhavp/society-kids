@@ -48,6 +48,7 @@ function programFields(form: FormData) {
     fee_rupees: intOrNull(form, "fee_rupees") ?? 0,
     fee_period: str(form, "fee_period") === "one_time" ? "one_time" : "month",
     seats: intOrNull(form, "seats"),
+    fee_due_day: Math.min(28, Math.max(1, intOrNull(form, "fee_due_day") ?? 5)),
     is_open: form.get("is_open") !== null,
   } as const;
 }
@@ -89,14 +90,23 @@ export async function updateProgram(id: string, _: FormState, form: FormData): P
 
 export async function setPaymentStatus(form: FormData) {
   const { supabase } = await requireCoach();
-  const id = str(form, "enrollment_id");
+  const enrollment_id = str(form, "enrollment_id");
+  const program_id = str(form, "program_id");
+  const period = str(form, "period");
   const status = str(form, "status");
-  if (!["unpaid", "paid"].includes(status)) return;
-  await supabase
-    .from("enrollments")
-    .update({ payment_status: status, paid_at: status === "paid" ? new Date().toISOString() : null })
-    .eq("id", id);
-  revalidatePath(`/coach/programs/${str(form, "program_id")}`);
+  if (!(period === "once" || /^\d{4}-(0[1-9]|1[0-2])$/.test(period))) return;
+  if (status === "paid") {
+    const { data: program } = await supabase.from("programs").select("fee_rupees").eq("id", program_id).single();
+    if (!program) return;
+    await supabase.from("payments").upsert(
+      { enrollment_id, program_id, period, amount: program.fee_rupees, status: "paid", paid_at: new Date().toISOString() },
+      { onConflict: "enrollment_id,period" },
+    );
+  } else if (status === "unpaid") {
+    await supabase.from("payments").delete().eq("enrollment_id", enrollment_id).eq("period", period);
+  }
+  revalidatePath(`/coach/programs/${program_id}`);
+  revalidatePath("/coach/reminders");
 }
 
 export async function setEnrollmentStatus(form: FormData) {

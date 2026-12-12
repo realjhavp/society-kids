@@ -2,6 +2,17 @@ export type ProgramKind = "batch" | "camp";
 export type FeePeriod = "month" | "one_time";
 export type PaymentStatus = "unpaid" | "claimed" | "paid";
 
+export type Payment = {
+  id: string;
+  enrollment_id: string;
+  program_id: string;
+  period: string; // "YYYY-MM" for monthly batches, "once" for one-time fees
+  amount: number;
+  status: "claimed" | "paid";
+  ref: string;
+  paid_at: string | null;
+};
+
 export type Coach = { id: string; name: string; phone: string; upi_id: string; upi_name: string };
 
 export type Program = {
@@ -21,6 +32,7 @@ export type Program = {
   age_max: number | null;
   fee_rupees: number;
   fee_period: FeePeriod;
+  fee_due_day: number;
   seats: number | null;
   is_open: boolean;
   created_at: string;
@@ -37,9 +49,6 @@ export type Enrollment = {
   flat: string;
   notes: string;
   status: "active" | "cancelled";
-  payment_status: PaymentStatus;
-  payment_ref: string;
-  paid_at: string | null;
   created_at: string;
 };
 
@@ -53,8 +62,6 @@ export type Registration = {
   child_name: string;
   parent_name: string;
   status: "active" | "cancelled";
-  payment_status: PaymentStatus;
-  payment_ref: string;
   created_at: string;
   program_slug: string;
   program_title: string;
@@ -63,10 +70,14 @@ export type Registration = {
   venue: string;
   schedule: string;
   start_date: string | null;
+  end_date: string | null;
   fee_rupees: number;
   fee_period: FeePeriod;
+  fee_due_day: number;
   coach_name: string;
   coach_phone: string;
   upi_id: string;
   upi_name: string;
 };
+
+export type RegistrationPayment = Pick<Payment, "period" | "amount" | "status" | "ref" | "paid_at">;

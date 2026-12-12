@@ -48,7 +48,10 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
           </select>
         </div>
       </div>
-      <Field label="Seats (leave empty for no limit)" name="seats" type="number" min={1} defaultValue={p?.seats ?? ""} />
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Seats (empty = no limit)" name="seats" type="number" min={1} defaultValue={p?.seats ?? ""} />
+        <Field label="Monthly fee due on day" name="fee_due_day" type="number" min={1} max={28} defaultValue={p?.fee_due_day ?? 5} />
+      </div>
       <div>
         <label className="label" htmlFor="description">What kids will do</label>
         <textarea id="description" name="description" rows={4} className="input" defaultValue={p?.description} placeholder="What to bring, what they'll learn, your experience…" />

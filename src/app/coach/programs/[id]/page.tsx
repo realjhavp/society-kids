@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireCoach, siteUrl } from "@/lib/coach";
 import { ageLabel, dateLabel, feeLabel, rupees, whatsappLink } from "@/lib/format";
-import type { Enrollment, Program } from "@/lib/types";
+import type { Enrollment, Payment, PaymentStatus, Program } from "@/lib/types";
+import { addMonths, currentMonthIST, defaultPeriod, isDue, isMonth, monthLabel } from "@/lib/fees";
+import { ordinal, reminderText } from "@/lib/messages";
 import { CopyButton } from "@/components/copy-button";
 import { setEnrollmentStatus, setPaymentStatus } from "../../actions";
 
@@ -13,22 +15,29 @@ const PAY_BADGE = {
 } as const;
 const PAY_LABEL = { unpaid: "Not paid", claimed: "Says paid", paid: "Paid" } as const;
 
-export default async function ProgramPage({ params }: PageProps<"/coach/programs/[id]">) {
+export default async function ProgramPage({ params, searchParams }: PageProps<"/coach/programs/[id]">) {
   const { id } = await params;
+  const { month } = await searchParams;
   const { supabase, coach } = await requireCoach();
-  const [{ data: program }, { data: enrollments }] = await Promise.all([
-    supabase.from("programs").select("*").eq("id", id).maybeSingle<Program>(),
-    supabase.from("enrollments").select("*").eq("program_id", id).order("created_at"),
-  ]);
+  const { data: program } = await supabase.from("programs").select("*").eq("id", id).maybeSingle<Program>();
   if (!program) notFound();
+  const monthly = program.fee_period === "month";
+  const period = monthly ? (isMonth(month) ? month : currentMonthIST()) : defaultPeriod(program.fee_period);
+  const [{ data: enrollments }, { data: payRows }] = await Promise.all([
+    supabase.from("enrollments").select("*").eq("program_id", id).order("created_at"),
+    supabase.from("payments").select("*").eq("program_id", id).eq("period", period),
+  ]);
+  const payments = new Map(((payRows ?? []) as Payment[]).map((p) => [p.enrollment_id, p]));
 
   const base = await siteUrl();
   const link = `${base}/p/${program.slug}`;
   const all = (enrollments ?? []) as Enrollment[];
   const active = all.filter((e) => e.status === "active");
   const cancelled = all.filter((e) => e.status === "cancelled");
-  const paidCount = active.filter((e) => e.payment_status === "paid").length;
-  const collected = paidCount * program.fee_rupees;
+  const due = active.filter((e) => isDue(program, e.created_at, period));
+  const paidRows = due.map((e) => payments.get(e.id)).filter((p) => p?.status === "paid");
+  const paidCount = paidRows.length;
+  const collected = paidRows.reduce((sum, p) => sum + (p?.amount ?? 0), 0);
 
   const shareText = [
     `🎉 ${program.title}${program.society ? ` at ${program.society}` : ""}`,
@@ -71,9 +80,17 @@ export default async function ProgramPage({ params }: PageProps<"/coach/programs
 
       <div className="grid grid-cols-3 gap-2 text-center">
         <Stat label="Kids" value={`${active.length}${program.seats ? `/${program.seats}` : ""}`} />
-        <Stat label="Paid" value={String(paidCount)} />
+        <Stat label={monthly ? `Paid · ${monthLabel(period)}` : "Paid"} value={`${paidCount}/${due.length}`} />
         <Stat label="Collected" value={rupees(collected)} />
       </div>
+
+      {monthly && (
+        <div className="flex items-center justify-between text-sm">
+          <Link href={`/coach/programs/${id}?month=${addMonths(period, -1)}`} className="btn-secondary px-3 py-2">←</Link>
+          <span className="font-semibold">Fees for {monthLabel(period)} · due on the {ordinal(program.fee_due_day)}</span>
+          <Link href={`/coach/programs/${id}?month=${addMonths(period, 1)}`} className="btn-secondary px-3 py-2">→</Link>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-2">
         <Link href={`/coach/programs/${id}/attendance`} className="btn-primary">Take attendance</Link>
@@ -85,7 +102,16 @@ export default async function ProgramPage({ params }: PageProps<"/coach/programs
         {active.length === 0 && <p className="text-sm text-slate-500">No one has registered yet. Share the link above.</p>}
         <ul className="space-y-2">
           {active.map((e) => (
-            <KidRow key={e.id} e={e} program={program} coachName={coach.name} base={base} />
+            <KidRow
+              key={e.id}
+              e={e}
+              program={program}
+              coachName={coach.name}
+              base={base}
+              period={period}
+              due={isDue(program, e.created_at, period)}
+              payment={payments.get(e.id)}
+            />
           ))}
         </ul>
       </section>
@@ -121,9 +147,14 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function KidRow({ e, program, coachName, base }: { e: Enrollment; program: Program; coachName: string; base: string }) {
+function KidRow({
+  e, program, coachName, base, period, due, payment,
+}: {
+  e: Enrollment; program: Program; coachName: string; base: string; period: string; due: boolean; payment?: Payment;
+}) {
   const regLink = `${base}/r/${e.access_token}`;
-  const reminder = `Hi ${e.parent_name}, this is ${coachName}. A reminder that the fee of ${rupees(program.fee_rupees)} for ${e.child_name}'s ${program.title} is due. You can pay by UPI here: ${regLink} 🙏`;
+  const status: PaymentStatus = payment?.status ?? "unpaid";
+  const reminder = reminderText({ parent: e.parent_name, child: e.child_name, coach: coachName, title: program.title, fee: program.fee_rupees, period, link: regLink });
   const hello = `Hi ${e.parent_name}, this is ${coachName} from ${program.title}. `;
   return (
     <li className="card space-y-2">
@@ -135,20 +166,27 @@ function KidRow({ e, program, coachName, base }: { e: Enrollment; program: Progr
           </p>
           <p className="text-sm text-slate-600">{[e.parent_name, e.flat, e.parent_phone].filter(Boolean).join(" · ")}</p>
           {e.notes && <p className="text-xs text-slate-500">📝 {e.notes}</p>}
-          {e.payment_ref && <p className="text-xs text-slate-500">UPI ref: {e.payment_ref}</p>}
+          {payment?.ref && <p className="text-xs text-slate-500">UPI ref: {payment.ref}</p>}
         </div>
-        <span className={`badge ${PAY_BADGE[e.payment_status]}`}>{PAY_LABEL[e.payment_status]}</span>
+        {due ? (
+          <span className={`badge ${PAY_BADGE[status]}`}>{PAY_LABEL[status]}</span>
+        ) : (
+          <span className="badge bg-slate-100 text-slate-500">Not due</span>
+        )}
       </div>
       <div className="flex flex-wrap gap-2 text-sm">
-        <form action={setPaymentStatus}>
-          <input type="hidden" name="enrollment_id" value={e.id} />
-          <input type="hidden" name="program_id" value={program.id} />
-          <input type="hidden" name="status" value={e.payment_status === "paid" ? "unpaid" : "paid"} />
-          <button className={e.payment_status === "paid" ? "btn-secondary py-2" : "btn-primary py-2"}>
-            {e.payment_status === "paid" ? "Mark unpaid" : "Mark paid"}
-          </button>
-        </form>
-        {e.payment_status !== "paid" && (
+        {due && (
+          <form action={setPaymentStatus}>
+            <input type="hidden" name="enrollment_id" value={e.id} />
+            <input type="hidden" name="program_id" value={program.id} />
+            <input type="hidden" name="period" value={period} />
+            <input type="hidden" name="status" value={status === "paid" ? "unpaid" : "paid"} />
+            <button className={status === "paid" ? "btn-secondary py-2" : "btn-primary py-2"}>
+              {status === "paid" ? "Mark unpaid" : status === "claimed" ? "Confirm paid" : "Mark paid"}
+            </button>
+          </form>
+        )}
+        {due && status !== "paid" && (
           <a href={whatsappLink(reminder, e.parent_phone)} target="_blank" rel="noreferrer" className="btn-whatsapp py-2">Fee reminder</a>
         )}
         <a href={whatsappLink(hello, e.parent_phone)} target="_blank" rel="noreferrer" className="btn-secondary py-2">WhatsApp</a>

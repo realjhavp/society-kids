@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { requireCoach } from "@/lib/coach";
 import { dateLabel, feeLabel } from "@/lib/format";
-import type { Program } from "@/lib/types";
-
-type Row = Program & { enrollments: { status: string; payment_status: string }[] };
+import { loadDues } from "@/lib/dues";
+import { defaultPeriod, isDue, monthLabel } from "@/lib/fees";
+import type { Enrollment } from "@/lib/types";
 
 export default async function CoachHome() {
   const { supabase, coach } = await requireCoach();
-  const { data } = await supabase
-    .from("programs")
-    .select("*, enrollments(status, payment_status)")
-    .order("created_at", { ascending: false });
-  const programs = (data ?? []) as Row[];
+  const [{ dues, programs: all }, { data: enrollmentRows }] = await Promise.all([
+    loadDues(supabase),
+    supabase.from("enrollments").select("*").eq("status", "active"),
+  ]);
+  const programs = [...all].sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const enrollments = (enrollmentRows ?? []) as Enrollment[];
+  const unpaidNow = dues.filter((d) => !d.claimed).length;
+  const toConfirm = dues.filter((d) => d.claimed).length;
   const needsProfile = !coach.upi_id || !coach.phone;
 
   return (
@@ -25,6 +28,17 @@ export default async function CoachHome() {
         </Link>
       )}
 
+      {(unpaidNow > 0 || toConfirm > 0) && (
+        <Link href="/coach/reminders" className="card block bg-indigo-50 ring-indigo-200">
+          <p className="font-semibold">💸 Fees to collect</p>
+          <p className="text-sm text-slate-600">
+            {unpaidNow > 0 && `${unpaidNow} unpaid. Tap to send WhatsApp reminders.`}
+            {unpaidNow > 0 && toConfirm > 0 && " "}
+            {toConfirm > 0 && `${toConfirm} say they've paid and need your confirmation.`}
+          </p>
+        </Link>
+      )}
+
       <Link href="/coach/programs/new" className="btn-primary w-full">+ New batch or camp</Link>
 
       {programs.length === 0 ? (
@@ -32,9 +46,12 @@ export default async function CoachHome() {
       ) : (
         <ul className="space-y-3">
           {programs.map((p) => {
-            const active = p.enrollments.filter((e) => e.status === "active");
-            const paid = active.filter((e) => e.payment_status === "paid").length;
-            const claimed = active.filter((e) => e.payment_status === "claimed").length;
+            const active = enrollments.filter((e) => e.program_id === p.id);
+            const period = defaultPeriod(p.fee_period);
+            const dueNow = active.filter((e) => isDue(p, e.created_at, period));
+            const open = dues.filter((d) => d.program.id === p.id && d.period === period);
+            const paid = dueNow.length - open.length;
+            const claimed = open.filter((d) => d.claimed).length;
             return (
               <li key={p.id}>
                 <Link href={`/coach/programs/${p.id}`} className="card block space-y-1">
@@ -48,7 +65,7 @@ export default async function CoachHome() {
                     {[p.society, p.schedule, p.start_date && `from ${dateLabel(p.start_date)}`].filter(Boolean).join(" · ")}
                   </p>
                   <p className="text-sm">
-                    <b>{active.length}</b>{p.seats ? `/${p.seats}` : ""} kids · <b>{paid}</b> paid
+                    <b>{active.length}</b>{p.seats ? `/${p.seats}` : ""} kids · <b>{paid}</b>/{dueNow.length} paid{p.fee_period === "month" ? ` in ${monthLabel(period).split(" ")[0]}` : ""}
                     {claimed > 0 && <span className="text-amber-700"> · {claimed} to confirm</span>} · {feeLabel(p.fee_rupees, p.fee_period)}
                   </p>
                 </Link>

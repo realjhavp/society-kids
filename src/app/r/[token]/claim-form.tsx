@@ -4,8 +4,8 @@ import { useActionState } from "react";
 import { SubmitButton } from "@/components/submit-button";
 import { claimPayment } from "./actions";
 
-export function ClaimForm({ token }: { token: string }) {
-  const [state, action] = useActionState(claimPayment.bind(null, token), {});
+export function ClaimForm({ token, period }: { token: string; period: string }) {
+  const [state, action] = useActionState(claimPayment.bind(null, token, period), {});
   return (
     <form action={action} className="space-y-3">
       <p className="text-sm font-medium">Paid already? Let the coach know.</p>
