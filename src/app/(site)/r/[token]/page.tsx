@@ -9,6 +9,8 @@ import { CopyButton } from "@/components/copy-button";
 import { ordinal } from "@/lib/messages";
 import { activityEmoji } from "@/lib/site";
 import { ClaimForm } from "./claim-form";
+import { Progress } from "@/components/progress";
+import { siteUrl } from "@/lib/coach";
 
 export const metadata: Metadata = { title: "Your registration", robots: { index: false } };
 
@@ -29,6 +31,7 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
   ]);
   const r = (data as Registration[] | null)?.[0];
   if (!r) notFound();
+  const base = await siteUrl();
 
   const paid = new Map(((payData ?? []) as RegistrationPayment[]).map((p) => [p.period, p]));
   const periods = dueMonths(r, r.created_at, currentMonthIST());
@@ -36,6 +39,7 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
   // Pay the oldest unpaid period first.
   const toPay = [...periods].reverse().find((p) => statusOf(p) === "unpaid");
   const monthly = r.fee_period === "month";
+  const gathering = !r.started_at;
 
   const canPayUpi = Boolean(r.upi_id) && r.fee_rupees > 0;
   let pay = "";
@@ -50,7 +54,9 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
     <div className="mx-auto max-w-lg space-y-5 px-4 py-6">
       {isNew && (
         <p className="rounded-3xl bg-green-50 p-4 text-sm text-green-900 ring-1 ring-green-200">
-          🎉 {r.child_name} is registered! Save this page. It&apos;s your link to pay{monthly ? " every month" : ""} and check status.
+          {gathering
+            ? <>🎉 {r.child_name} is on the interest list! Save this page. Once the batch starts you&apos;ll pay here.</>
+            : <>🎉 {r.child_name} is registered! Save this page. It&apos;s your link to pay{monthly ? " every month" : ""} and check status.</>}
         </p>
       )}
 
@@ -68,6 +74,25 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
 
       {r.status === "cancelled" ? (
         <p className="card bg-stone-100">This registration was cancelled. Please contact {r.coach_name} if this is a mistake.</p>
+      ) : gathering ? (
+        <section className="card space-y-3 bg-amber-50 ring-amber-200">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-xl font-semibold">✋ Waiting for {r.min_kids ?? "more"} kids</h2>
+            {r.min_kids && <span className="text-sm font-bold whitespace-nowrap">{r.kids_count} of {r.min_kids} joined</span>}
+          </div>
+          {r.min_kids && <Progress value={r.kids_count} max={r.min_kids} />}
+          <p className="text-sm text-stone-700">
+            Nothing to pay yet. The batch starts once enough kids join. Then you&apos;ll pay {r.coach_name} right here. Invite friends in your society to fill it faster!
+          </p>
+          <a
+            href={whatsappLink(`Hey! I've signed ${r.child_name} up for ${r.program_title}${r.society ? ` in ${r.society}` : ""}. It starts once ${r.min_kids ?? "a few"} kids join. Join here: ${base}/p/${r.program_slug}`)}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-whatsapp w-full"
+          >
+            Invite neighbours on WhatsApp
+          </a>
+        </section>
       ) : !toPay ? (
         <p className="card bg-green-50 font-semibold text-green-800">
           {periods.some((p) => statusOf(p) === "claimed")

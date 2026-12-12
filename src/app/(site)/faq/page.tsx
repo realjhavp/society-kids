@@ -8,7 +8,9 @@ const GROUPS: { title: string; items: [string, React.ReactNode][] }[] = [
   {
     title: "For coaches",
     items: [
-      ["How much does Society Kids cost?", "It's free for coaches right now. We don't take any cut of your fees."],
+      ["How much does Society Kids cost?", "It's free for coaches right now, and we never take a cut of your fees. Parents pay you directly, so you keep 100%."],
+      ["Is this a marketplace like other class apps?", "No. Society Kids is your back office, not a marketplace. We don't list you next to other coaches, set your prices or contact your parents. The parent relationship is yours."],
+      ["What is an interest list?", "When you're not sure there's demand, turn on “Start only when enough kids sign up” (5 by default). Parents join for free. The batch starts automatically when it reaches the number you chose, and only then do parents pay. You can also start it early yourself."],
       ["How do I get paid?", "Parents pay straight into your UPI ID from any UPI app. The money never passes through us."],
       ["How do I know a parent has paid?", "Parents tap “I've paid” after paying. You check your UPI app and tap “Paid” to confirm. You can also mark cash payments as paid."],
       ["Can I run monthly classes and one-off camps?", "Yes. Choose a monthly fee with a due date for regular batches, or a one-time fee for camps and workshops."],
@@ -21,6 +23,7 @@ const GROUPS: { title: string; items: [string, React.ReactNode][] }[] = [
     title: "For parents",
     items: [
       ["Do I need to download an app or create an account?", "No. Just open the link your coach shared and fill in a short form."],
+      ["The page says the batch starts at 5 kids. When do I pay?", "Not yet. Join the interest list for free. Once enough kids have joined, the batch is on and you'll pay the coach by UPI on your registration page."],
       ["How do I pay?", "Tap “Pay with any UPI app” to open GPay, PhonePe, Paytm or your bank's app, or scan the QR code. You pay the coach directly."],
       ["How do I pay next month's fee?", "After registering you get a private link. Open it any time to pay the next month and see your fee history. Your coach can also send it to you on WhatsApp."],
       ["I lost my link. What do I do?", "Message your coach. They can send it to you again."],

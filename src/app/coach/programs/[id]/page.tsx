@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { requireCoach, siteUrl } from "@/lib/coach";
 import { ageLabel, dateLabel, feeLabel, rupees, whatsappLink } from "@/lib/format";
 import type { Enrollment, Payment, PaymentStatus, Program } from "@/lib/types";
-import { addMonths, currentMonthIST, defaultPeriod, isDue, isMonth, monthLabel } from "@/lib/fees";
+import { addMonths, currentMonthIST, defaultPeriod, isDue, isGathering, isMonth, monthLabel } from "@/lib/fees";
 import { ordinal, reminderText } from "@/lib/messages";
 import { CopyButton } from "@/components/copy-button";
-import { setEnrollmentStatus, setPaymentStatus } from "../../actions";
+import { Progress } from "@/components/progress";
+import { setEnrollmentStatus, setPaymentStatus, startProgram } from "../../actions";
 
 const PAY_BADGE = {
   unpaid: "bg-red-100 text-red-800",
@@ -34,6 +35,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
   const all = (enrollments ?? []) as Enrollment[];
   const active = all.filter((e) => e.status === "active");
   const cancelled = all.filter((e) => e.status === "cancelled");
+  const gathering = isGathering(program);
   const due = active.filter((e) => isDue(program, e.created_at, period));
   const paidRows = due.map((e) => payments.get(e.id)).filter((p) => p?.status === "paid");
   const paidCount = paidRows.length;
@@ -46,11 +48,13 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
     ageLabel(program.age_min, program.age_max) && `👧 ${ageLabel(program.age_min, program.age_max)}`,
     `💰 ${feeLabel(program.fee_rupees, program.fee_period)}`,
     program.seats ? `Only ${program.seats} seats.` : "",
+    gathering && program.min_kids ? `✋ Starts once ${program.min_kids} kids join (${active.length} so far). No payment until it's on!` : "",
     `Register here: ${link}`,
   ]
     .filter(Boolean)
     .join("\n");
 
+  const startedText = `🎉 It's on! ${program.title} has ${active.length} kids, so the batch is starting${program.start_date ? ` on ${dateLabel(program.start_date)}` : ""}${program.schedule ? ` (${program.schedule})` : ""}. I'll send each parent their payment link on WhatsApp. Thank you! – ${coach.name}`;
   const groupUpdate = `Hi parents 👋 Reminder: ${program.title} ${program.schedule ? `(${program.schedule})` : ""}${program.venue ? ` at ${program.venue}` : ""}. See you there! – ${coach.name}`;
 
   return (
@@ -68,6 +72,31 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
           <Link href={`/p/${program.slug}`} className="text-brand-600">View sign-up page</Link>
         </div>
       </div>
+
+      {gathering && program.min_kids && (
+        <section className="card space-y-3 bg-amber-50 ring-amber-200">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-semibold">✋ Interest list</h2>
+            <span className="text-sm font-bold">{active.length} of {program.min_kids} kids</span>
+          </div>
+          <Progress value={active.length} max={program.min_kids} />
+          <p className="text-sm text-stone-600">
+            The batch starts automatically when {program.min_kids} kids have signed up. Parents don&apos;t pay until then.
+          </p>
+          <form action={startProgram}>
+            <input type="hidden" name="program_id" value={program.id} />
+            <button className="btn-secondary w-full">Start the batch now anyway</button>
+          </form>
+        </section>
+      )}
+
+      {!gathering && program.min_kids && (
+        <section className="card space-y-2 bg-green-50 ring-green-200">
+          <h2 className="font-semibold">🎉 The batch is on!</h2>
+          <p className="text-sm text-stone-600">Tell the group, then send each parent their payment link with the Fee reminder button below.</p>
+          <a href={whatsappLink(startedText)} target="_blank" rel="noreferrer" className="btn-whatsapp w-full">Announce in the parents group</a>
+        </section>
+      )}
 
       <section className="card space-y-3">
         <h2 className="font-semibold">Share the sign-up link</h2>
@@ -171,7 +200,7 @@ function KidRow({
         {due ? (
           <span className={`badge ${PAY_BADGE[status]}`}>{PAY_LABEL[status]}</span>
         ) : (
-          <span className="badge bg-stone-100 text-stone-500">Not due</span>
+          <span className="badge bg-stone-100 text-stone-500">{isGathering(program) ? "Interested" : "Not due"}</span>
         )}
       </div>
       <div className="flex flex-wrap gap-2 text-sm">

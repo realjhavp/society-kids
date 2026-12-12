@@ -35,6 +35,8 @@ export type Program = {
   fee_due_day: number;
   seats: number | null;
   is_open: boolean;
+  min_kids: number | null;
+  started_at: string | null;
   created_at: string;
 };
 
@@ -56,7 +58,7 @@ export type PublicProgram = Pick<
   Program,
   | "slug" | "kind" | "title" | "activity" | "society" | "venue" | "description" | "schedule"
   | "start_date" | "end_date" | "age_min" | "age_max" | "fee_rupees" | "fee_period" | "seats" | "is_open"
-> & { seats_taken: number; coach_name: string; coach_phone: string };
+> & { seats_taken: number; coach_name: string; coach_phone: string; min_kids: number | null; started: boolean };
 
 export type Registration = {
   child_name: string;
@@ -78,6 +80,9 @@ export type Registration = {
   coach_phone: string;
   upi_id: string;
   upi_name: string;
+  min_kids: number | null;
+  started_at: string | null;
+  kids_count: number;
 };
 
 export type RegistrationPayment = Pick<Payment, "period" | "amount" | "status" | "ref" | "paid_at">;

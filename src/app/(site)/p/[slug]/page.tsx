@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { ageLabel, dateLabel, feeLabel } from "@/lib/format";
+import { ageLabel, dateLabel, feeLabel, whatsappLink } from "@/lib/format";
 import type { PublicProgram } from "@/lib/types";
 import { activityEmoji } from "@/lib/site";
+import { siteUrl } from "@/lib/coach";
+import { Progress } from "@/components/progress";
 import { RegisterForm } from "./register-form";
 
 async function load(slug: string) {
@@ -25,10 +27,13 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
   const { slug } = await params;
   const p = await load(slug);
   if (!p) notFound();
+  const siteBase = await siteUrl();
   const full = p.seats !== null && p.seats_taken >= p.seats;
   const left = p.seats !== null ? p.seats - p.seats_taken : null;
 
   const emoji = activityEmoji(p.activity, p.title);
+  const gathering = !p.started && p.min_kids !== null;
+  const needed = gathering && p.min_kids ? Math.max(0, p.min_kids - p.seats_taken) : 0;
   const facts = [
     p.society && { icon: "🏢", label: "Where", value: `${p.society}${p.venue ? `, ${p.venue}` : ""}` },
     p.schedule && { icon: "🗓️", label: "When", value: p.schedule },
@@ -52,6 +57,28 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
         </div>
       </section>
 
+      {gathering && p.min_kids && (
+        <section className="card space-y-3 bg-amber-50 ring-amber-200">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-xl font-semibold">✋ Starts at {p.min_kids} kids</h2>
+            <span className="text-sm font-bold whitespace-nowrap">{p.seats_taken} of {p.min_kids} joined</span>
+          </div>
+          <Progress value={p.seats_taken} max={p.min_kids} />
+          <p className="text-sm text-stone-700">
+            Join the interest list now. <b>You don&apos;t pay anything yet.</b> When {needed === 1 ? "1 more child joins" : `${needed} more kids join`}, the
+            batch is on and {p.coach_name} will send you a payment link.
+          </p>
+          <a
+            href={whatsappLink(`Hey! ${p.title}${p.society ? ` is coming to ${p.society}` : ""}. It starts once ${p.min_kids} kids sign up, ${p.seats_taken} so far. Join here: ${siteBase}/p/${p.slug}`)}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-whatsapp w-full"
+          >
+            Invite neighbours on WhatsApp
+          </a>
+        </section>
+      )}
+
       {facts.length > 0 && (
         <ul className="grid grid-cols-2 gap-3">
           {facts.map((f) => (
@@ -71,9 +98,13 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
         <p className="card bg-stone-100 text-center">This one is full. Please message {p.coach_name} to join the waitlist.</p>
       ) : (
         <section className="space-y-3">
-          <h2 className="text-2xl font-semibold">Register your child ✏️</h2>
-          <RegisterForm slug={slug} />
-          <p className="text-center text-xs text-stone-500">💳 You&apos;ll pay {p.coach_name} directly by UPI on the next screen.</p>
+          <h2 className="text-2xl font-semibold">{gathering ? "Join the interest list ✋" : "Register your child ✏️"}</h2>
+          <RegisterForm slug={slug} cta={gathering ? "Count my child in" : "Register and pay"} />
+          <p className="text-center text-xs text-stone-500">
+            {gathering
+              ? `💳 No payment now. You'll pay ${p.coach_name} directly by UPI once the batch starts.`
+              : `💳 You'll pay ${p.coach_name} directly by UPI on the next screen.`}
+          </p>
         </section>
       )}
     </div>

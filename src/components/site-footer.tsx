@@ -13,7 +13,7 @@ export function SiteFooter() {
             <span className="font-display text-lg font-semibold text-white">Society<span className="text-brand-400">Kids</span></span>
           </div>
           <p className="max-w-xs text-sm text-stone-400">
-            Sign-ups, UPI fees, attendance and WhatsApp updates for kids&apos; classes in gated communities.
+            The free back office for independent coaches who teach inside societies. You keep your parents and 100% of your fees.
           </p>
           {CONTACT.email && (
             <a href={`mailto:${CONTACT.email}`} className="block text-sm font-bold text-brand-300 hover:text-white">✉️ {CONTACT.email}</a>

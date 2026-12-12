@@ -2,7 +2,8 @@ import Link from "next/link";
 import { requireCoach } from "@/lib/coach";
 import { dateLabel, feeLabel } from "@/lib/format";
 import { loadDues } from "@/lib/dues";
-import { defaultPeriod, isDue, monthLabel } from "@/lib/fees";
+import { defaultPeriod, isDue, isGathering, monthLabel } from "@/lib/fees";
+import { Progress } from "@/components/progress";
 import type { Enrollment } from "@/lib/types";
 import { activityEmoji } from "@/lib/site";
 
@@ -80,17 +81,24 @@ export default async function CoachHome() {
                   <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-start justify-between gap-2">
                     <p className="font-display text-lg font-semibold">{p.title}</p>
-                    <span className={`badge ${p.is_open ? "bg-green-100 text-green-800" : "bg-stone-100 text-stone-600"}`}>
-                      {p.is_open ? "Open" : "Closed"}
+                    <span className={`badge ${isGathering(p) ? "bg-amber-100 text-amber-900" : p.is_open ? "bg-green-100 text-green-800" : "bg-stone-100 text-stone-600"}`}>
+                      {isGathering(p) ? "Gathering" : p.is_open ? "Open" : "Closed"}
                     </span>
                   </div>
                   <p className="text-sm text-stone-600">
                     {[p.society, p.schedule, p.start_date && `from ${dateLabel(p.start_date)}`].filter(Boolean).join(" · ")}
                   </p>
+                  {isGathering(p) && p.min_kids ? (
+                    <div className="space-y-1 pt-1">
+                      <p className="text-sm"><b>{active.length}</b> of {p.min_kids} kids interested · starts at {p.min_kids}</p>
+                      <Progress value={active.length} max={p.min_kids} />
+                    </div>
+                  ) : (
                   <p className="text-sm">
                     <b>{active.length}</b>{p.seats ? `/${p.seats}` : ""} kids · <b>{paid}</b>/{dueNow.length} paid{p.fee_period === "month" ? ` in ${monthLabel(period).split(" ")[0]}` : ""}
                     {claimed > 0 && <span className="text-amber-700"> · {claimed} to confirm</span>} · {feeLabel(p.fee_rupees, p.fee_period)}
                   </p>
+                  )}
                   </div>
                 </Link>
               </li>

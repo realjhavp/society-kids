@@ -38,32 +38,38 @@ export function firstMonth(startDate: string | null, joinedAt: string) {
   return start && start > joined ? start : joined;
 }
 
-/** Whether a child owes a fee for this period. */
-export function isDue(
-  program: { fee_period: FeePeriod; start_date: string | null; end_date: string | null },
-  joinedAt: string,
-  period: string,
-) {
+type FeeProgram = { fee_period: FeePeriod; start_date: string | null; end_date: string | null; started_at: string | null };
+
+/** Fees count from the later of joining and the batch starting (interest-list batches start once enough kids join). */
+function owesFrom(program: FeeProgram, joinedAt: string) {
+  return program.started_at && program.started_at > joinedAt ? program.started_at : joinedAt;
+}
+
+/** Whether a child owes a fee for this period. Nothing is due while a batch is still gathering kids. */
+export function isDue(program: FeeProgram, joinedAt: string, period: string) {
+  if (!program.started_at) return false;
   if (program.fee_period === "one_time") return period === ONCE;
-  if (period < firstMonth(program.start_date, joinedAt)) return false;
+  if (period < firstMonth(program.start_date, owesFrom(program, joinedAt))) return false;
   const end = monthOf(program.end_date);
   return !end || period <= end;
 }
 
 /** Months a child has owed up to and including `upTo`, newest first. */
-export function dueMonths(
-  program: { fee_period: FeePeriod; start_date: string | null; end_date: string | null },
-  joinedAt: string,
-  upTo: string,
-) {
+export function dueMonths(program: FeeProgram, joinedAt: string, upTo: string) {
+  if (!program.started_at) return [];
   if (program.fee_period === "one_time") return [ONCE];
   const out: string[] = [];
-  const first = firstMonth(program.start_date, joinedAt);
+  const first = firstMonth(program.start_date, owesFrom(program, joinedAt));
   const end = monthOf(program.end_date);
   let last = end && end < upTo ? end : upTo;
   if (last < first) last = first; // joined ahead of the start: show the first month as due
   for (let p = last; p >= first && out.length < 24; p = addMonths(p, -1)) out.push(p);
   return out;
+}
+
+/** Whether a batch is still waiting for enough kids to start. */
+export function isGathering(program: { started_at: string | null }) {
+  return !program.started_at;
 }
 
 /** The period the coach is looking at by default. */

@@ -52,6 +52,21 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
         <Field label="Seats (empty = no limit)" name="seats" type="number" min={1} defaultValue={p?.seats ?? ""} />
         <Field label="Monthly fee due on day" name="fee_due_day" type="number" min={1} max={28} defaultValue={p?.fee_due_day ?? 5} />
       </div>
+      <fieldset className="card space-y-3 bg-amber-50 ring-amber-200">
+        <label className="flex items-start gap-3">
+          <input type="checkbox" name="use_min_kids" className="mt-1 size-4 accent-brand-500" defaultChecked={p ? p.min_kids !== null : false} />
+          <span>
+            <span className="block font-bold">Start only when enough kids sign up</span>
+            <span className="text-sm text-stone-600">Parents join an interest list first. Nobody pays until the batch is on, then they get a payment link.</span>
+          </span>
+        </label>
+        <div className="flex items-center gap-2 pl-7 text-sm">
+          <span>Start at</span>
+          <input name="min_kids" type="number" min={2} max={100} defaultValue={p?.min_kids ?? 5} className="input w-20 py-1.5" aria-label="Minimum kids to start" />
+          <span>kids</span>
+        </div>
+        {p && p.min_kids !== null && p.started_at && <p className="pl-7 text-xs text-stone-500">This batch has already started.</p>}
+      </fieldset>
       <div>
         <label className="label" htmlFor="description">What kids will do</label>
         <textarea id="description" name="description" rows={4} className="input" defaultValue={p?.description} placeholder="What to bring, what they'll learn, your experience…" />

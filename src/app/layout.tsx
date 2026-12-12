@@ -7,7 +7,7 @@ const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight
 
 export const metadata: Metadata = {
   title: { default: "Society Kids", template: "%s · Society Kids" },
-  description: "Run paid kids' batches and camps in your society: sign-ups, UPI payments, attendance and WhatsApp updates.",
+  description: "The free back office for independent coaches who teach kids inside societies. Sign-ups, UPI fees, attendance and WhatsApp reminders. You keep your parents and 100% of your fees.",
   appleWebApp: { capable: true, title: "Society Kids", statusBarStyle: "default" },
 };
 

@@ -2,11 +2,12 @@ import Link from "next/link";
 
 const FEATURES = [
   { icon: "🔗", tint: "bg-brand-100", title: "One sign-up link", text: "Every batch or camp gets its own page with schedule, fee and seats left. Share it in the society group." },
-  { icon: "💸", tint: "bg-amber-100", title: "UPI straight to you", text: "Parents pay from any UPI app, directly into your account. No payment gateway, no cut." },
+  { icon: "✋", tint: "bg-amber-100", title: "Starts at 5 kids", text: "Not sure there's demand? Open an interest list. The batch starts on its own once enough kids join, and nobody pays until then." },
+  { icon: "💸", tint: "bg-green-100", title: "100% of fees, straight to you", text: "Parents pay from any UPI app directly into your account. No payment gateway, no commission, ever." },
   { icon: "📅", tint: "bg-teal-100", title: "Monthly fees, sorted", text: "See who has paid this month at a glance and send a polite reminder in one tap." },
   { icon: "🙋", tint: "bg-sky-100", title: "One-tap attendance", text: "Tick off kids as they arrive. No registers, no spreadsheets." },
-  { icon: "💬", tint: "bg-green-100", title: "WhatsApp-ready messages", text: "Ready-made reminders and updates open straight in WhatsApp, to one parent or the whole group." },
-  { icon: "📱", tint: "bg-rose-100", title: "Works on any phone", text: "Nothing to install for parents. Coaches can add it to the home screen like an app." },
+  { icon: "💬", tint: "bg-teal-100", title: "WhatsApp-ready messages", text: "Ready-made reminders and updates open straight in WhatsApp, to one parent or the whole group." },
+  { icon: "🤝", tint: "bg-rose-100", title: "Your parents stay yours", text: "We're not a marketplace. We never list you next to other coaches or contact your parents. Nothing to install for them either." },
 ];
 
 const ACTIVITIES = ["♟️ Chess", "💃 Dance", "🎨 Art", "⚽ Football", "🏊 Swimming", "🎵 Music", "🧘 Yoga", "🛼 Skating", "💻 Coding", "🥋 Karate", "🧮 Abacus", "🎭 Drama"];
@@ -20,19 +21,18 @@ export default function Home() {
         <div className="pointer-events-none absolute top-40 -left-24 size-72 rounded-full bg-brand-200/50 blur-3xl" />
         <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-4 pt-10 pb-14 md:grid-cols-[1.1fr_1fr] md:pt-16">
           <div className="space-y-5">
-            <span className="badge bg-white px-3 py-1 text-brand-700 ring-1 ring-brand-200">🏡 For coaches in gated communities</span>
+            <span className="badge bg-white px-3 py-1 text-brand-700 ring-1 ring-brand-200">🏡 For independent coaches who teach in societies</span>
             <h1 className="text-4xl leading-[1.1] font-bold sm:text-5xl">
-              Run your kids&apos; classes <span className="text-brand-500">without the WhatsApp chaos.</span>
+              The free back office for <span className="text-brand-500">society coaches.</span>
             </h1>
             <p className="text-lg text-stone-600">
-              Share one link in the society group. Parents register and pay by UPI. You see who has paid, mark
-              attendance in one tap and send reminders on WhatsApp.
+              Sign-ups, UPI fees, attendance and WhatsApp reminders in one place. <b className="text-stone-800">Your parents stay yours, and you keep 100% of your fees.</b>
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/login" className="btn-primary px-6 text-base">Get started free</Link>
               <Link href="/how-it-works" className="btn-secondary px-6 text-base">See how it works</Link>
             </div>
-            <p className="text-sm text-stone-500">Free for coaches. Parents don&apos;t need to download anything.</p>
+            <p className="text-sm text-stone-500">Free for coaches. No commission. Parents don&apos;t need to download anything.</p>
           </div>
           <PhonePreview />
         </div>
@@ -50,7 +50,7 @@ export default function Home() {
       {/* Features */}
       <section className="mx-auto max-w-5xl px-4 py-14">
         <h2 className="text-center text-3xl font-bold">Everything a society coach needs</h2>
-        <p className="mx-auto mt-2 max-w-xl text-center text-stone-600">Built for the way classes really run in apartment clubhouses and play areas.</p>
+        <p className="mx-auto mt-2 max-w-xl text-center text-stone-600">Built for the way independent coaches really run classes in apartment clubhouses and play areas.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <div key={f.title} className="card space-y-2">
@@ -62,6 +62,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Promise */}
+      <section className="mx-auto max-w-5xl px-4 pb-14">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="card space-y-3 bg-brand-50 ring-brand-200">
+            <p className="text-sm font-bold uppercase tracking-wide text-brand-700">Society Kids</p>
+            <ul className="space-y-2 text-stone-800">
+              <li>✅ You keep 100% of every fee</li>
+              <li>✅ Your parents, your WhatsApp, your brand</li>
+              <li>✅ You set the fee, timings and batch size</li>
+              <li>✅ Free to use</li>
+            </ul>
+          </div>
+          <div className="card space-y-3">
+            <p className="text-sm font-bold uppercase tracking-wide text-stone-500">Class marketplaces and academies</p>
+            <ul className="space-y-2 text-stone-600">
+              <li>➖ Take a cut of every fee</li>
+              <li>➖ Own the parent relationship</li>
+              <li>➖ List you next to other coaches</li>
+              <li>➖ Decide pricing for you</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Steps */}
       <section className="mx-auto max-w-5xl px-4 pb-14">
         <div className="rounded-[2rem] bg-teal-700 px-6 py-10 text-white sm:px-10">
@@ -69,8 +93,8 @@ export default function Home() {
           <ol className="mt-6 grid gap-5 sm:grid-cols-3">
             {[
               ["Create a batch", "Add the activity, society, timings, fee and seats."],
-              ["Share the link", "Post it in the society WhatsApp group with one tap."],
-              ["Collect & teach", "Parents sign up and pay by UPI. You just coach."],
+              ["Share the link", "Post it in the society WhatsApp group. Use an interest list to start only when 5 kids join."],
+              ["Collect & teach", "Parents pay you directly by UPI. You just coach."],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amber-300 font-display text-lg font-bold text-stone-900">{i + 1}</span>

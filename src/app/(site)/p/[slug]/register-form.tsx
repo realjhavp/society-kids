@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { SubmitButton } from "@/components/submit-button";
 import { registerChild } from "./actions";
 
-export function RegisterForm({ slug }: { slug: string }) {
+export function RegisterForm({ slug, cta = "Register and pay" }: { slug: string; cta?: string }) {
   const [state, action] = useActionState(registerChild.bind(null, slug), {});
   return (
     <form action={action} className="card space-y-4">
@@ -35,7 +35,7 @@ export function RegisterForm({ slug }: { slug: string }) {
         <textarea id="notes" name="notes" rows={2} className="input" maxLength={500} placeholder="Allergies, experience level…" />
       </div>
       {state.error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{state.error}</p>}
-      <SubmitButton>Register and pay</SubmitButton>
+      <SubmitButton>{cta}</SubmitButton>
     </form>
   );
 }

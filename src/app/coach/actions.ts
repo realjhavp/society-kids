@@ -50,6 +50,7 @@ function programFields(form: FormData) {
     seats: intOrNull(form, "seats"),
     fee_due_day: Math.min(28, Math.max(1, intOrNull(form, "fee_due_day") ?? 5)),
     is_open: form.get("is_open") !== null,
+    min_kids: form.get("use_min_kids") !== null ? Math.min(100, Math.max(2, intOrNull(form, "min_kids") ?? 5)) : null,
   } as const;
 }
 
@@ -59,6 +60,7 @@ function validateProgram(p: ReturnType<typeof programFields>) {
   if (p.age_min && p.age_max && p.age_min > p.age_max) return "Minimum age is more than maximum age.";
   if (p.start_date && p.end_date && p.start_date > p.end_date) return "End date is before the start date.";
   if (p.seats !== null && p.seats < 1) return "Seats must be at least 1, or leave it empty for no limit.";
+  if (p.min_kids !== null && p.seats !== null && p.min_kids > p.seats) return "The batch can't need more kids to start than it has seats.";
   return null;
 }
 
@@ -73,6 +75,7 @@ export async function createProgram(_: FormState, form: FormData): Promise<FormS
     .select("id")
     .single();
   if (error) return { error: error.message };
+  await supabase.rpc("maybe_start_program", { p_program_id: data.id });
   revalidatePath("/coach");
   redirect(`/coach/programs/${data.id}`);
 }
@@ -84,8 +87,17 @@ export async function updateProgram(id: string, _: FormState, form: FormData): P
   if (err) return { error: err };
   const { error } = await supabase.from("programs").update(fields).eq("id", id);
   if (error) return { error: error.message };
+  await supabase.rpc("maybe_start_program", { p_program_id: id });
   revalidatePath(`/coach/programs/${id}`);
   redirect(`/coach/programs/${id}`);
+}
+
+/** Start an interest-list batch now, even if it hasn't reached its minimum. */
+export async function startProgram(form: FormData) {
+  const { supabase } = await requireCoach();
+  const id = str(form, "program_id");
+  await supabase.from("programs").update({ started_at: new Date().toISOString() }).eq("id", id).is("started_at", null);
+  revalidatePath("/coach", "layout");
 }
 
 export async function setPaymentStatus(form: FormData) {
