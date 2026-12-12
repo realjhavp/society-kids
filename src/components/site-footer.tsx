@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { whatsappLink } from "@/lib/format";
 import { CONTACT, INFO_LINKS } from "@/lib/site";
 import { LogoMark } from "./logo";
 
@@ -15,7 +16,10 @@ export function SiteFooter() {
             Sign-ups, UPI fees, attendance and WhatsApp updates for kids&apos; classes in gated communities.
           </p>
           {CONTACT.email && (
-            <a href={`mailto:${CONTACT.email}`} className="inline-block text-sm font-bold text-brand-300 hover:text-white">✉️ {CONTACT.email}</a>
+            <a href={`mailto:${CONTACT.email}`} className="block text-sm font-bold text-brand-300 hover:text-white">✉️ {CONTACT.email}</a>
+          )}
+          {CONTACT.whatsapp && (
+            <a href={whatsappLink("Hi Society Kids team! ", CONTACT.whatsapp)} target="_blank" rel="noreferrer" className="block text-sm font-bold text-green-400 hover:text-white">💬 WhatsApp +91 {CONTACT.whatsapp.replace(/(\d{5})(\d{5})/, "$1 $2")}</a>
           )}
         </div>
         <div>

@@ -1,7 +1,7 @@
 // Contact details shown on /contact and in the footer. Leave empty to hide.
 export const CONTACT = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@societykids.in",
-  whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP ?? "", // 10-digit Indian mobile
+  whatsapp: process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "9650567654", // 10-digit Indian mobile
 };
 
 export const INFO_LINKS = [

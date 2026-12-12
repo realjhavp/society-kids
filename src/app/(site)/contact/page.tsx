@@ -16,7 +16,8 @@ export default function Contact() {
             <a href={whatsappLink("Hi Society Kids team! ", CONTACT.whatsapp)} target="_blank" rel="noreferrer" className="card block space-y-2 transition hover:-translate-y-0.5">
               <span className="grid size-12 place-items-center rounded-2xl bg-green-100 text-2xl">💬</span>
               <p className="font-display text-lg font-semibold">WhatsApp us</p>
-              <p className="text-sm text-stone-600">The quickest way to reach us. We usually reply the same day.</p>
+              <p className="text-sm font-bold text-green-700">+91 {CONTACT.whatsapp.replace(/(\d{5})(\d{5})/, "$1 $2")}</p>
+              <p className="text-sm text-stone-600">The quickest way to reach us.</p>
             </a>
           )}
           {CONTACT.email && (
