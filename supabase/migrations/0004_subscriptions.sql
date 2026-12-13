@@ -14,7 +14,7 @@ $$;
 create or replace function public.protect_plan() returns trigger
 language plpgsql as $$
 begin
-  if new.pro_until is distinct from old.pro_until and not public.is_admin()
+  if new.pro_until is distinct from old.pro_until and not public.is_admin() then
     new.pro_until := old.pro_until;
   end if;
   return new;
