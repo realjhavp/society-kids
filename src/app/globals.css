@@ -6,29 +6,29 @@
 }
 
 @theme {
-  /* Fresh greens and clean whites (inspired by fidelity.com's palette). */
-  --color-brand-50: #f2f8ef;
-  --color-brand-100: #e1f0da;
-  --color-brand-200: #c3e1b6;
-  --color-brand-300: #9bcb87;
-  --color-brand-400: #6fb158;
-  --color-brand-500: #4b9a37;
-  --color-brand-600: #368727;
-  --color-brand-700: #2c6e20;
-  --color-brand-800: #24571c;
-  --color-brand-900: #1e4818;
-  --color-pine-50: #eef8f2;
-  --color-pine-100: #d5eedf;
-  --color-pine-200: #aadcc0;
-  --color-pine-300: #74c39a;
-  --color-pine-400: #3fa572;
-  --color-pine-500: #1d8a55;
-  --color-pine-600: #127a48;
-  --color-pine-700: #0d6f3f;
-  --color-pine-800: #0b5833;
-  --color-pine-900: #09482b;
-  --color-link: #0e67a9;
-  --color-cream: #f7f7f5;
+  /* Sky blue + sunshine: royal blue brand, deep navy "pine", amber accent. */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-pine-50: #eef4ff;
+  --color-pine-100: #dce7fb;
+  --color-pine-200: #b9cdf5;
+  --color-pine-300: #8aaaea;
+  --color-pine-400: #5a83d8;
+  --color-pine-500: #3762c0;
+  --color-pine-600: #254ca3;
+  --color-pine-700: #1b3a85;
+  --color-pine-800: #162f6b;
+  --color-pine-900: #122656;
+  --color-link: #1d4ed8;
+  --color-cream: #f8f9fc;
 }
 
 @layer base {
