@@ -17,7 +17,7 @@ export function HomeScreenTip() {
       <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-100 text-xl">📲</span>
       <p className="text-stone-700">
         <b>Keep this page one tap away.</b>{" "}
-        {os === "ios" ? <>Tap <b>Share</b> ⬆️ then <b>Add to Home Screen</b>.</> : <>Tap the <b>⋮ menu</b> then <b>Add to Home screen</b>.</>}{" "}
+        {os === "ios" ? <>Tap <b>Share</b> then <b>Add to Home Screen</b>.</> : <>Tap the <b>⋮ menu</b> then <b>Add to Home screen</b>.</>}{" "}
         You&apos;ll pay here every month.
       </p>
     </div>

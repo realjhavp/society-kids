@@ -45,8 +45,8 @@ export function RegisterForm({ slug, cta = "Register and pay" }: { slug: string;
         <input id="parent_phone" name="parent_phone" className="input" inputMode="tel" required placeholder="98765 43210" autoComplete="tel-national" />
       </div>
       <details className="group rounded-2xl bg-stone-50 ring-1 ring-stone-200">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-bold text-stone-600">
-          ➕ Add age, flat or a note <span className="font-normal text-stone-400">optional</span>
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-medium text-stone-600">
+          + Add age, flat or a note <span className="font-normal text-stone-400">optional</span>
         </summary>
         <div className="space-y-3 px-4 pb-4">
           <div className="grid grid-cols-3 gap-3">
@@ -65,9 +65,9 @@ export function RegisterForm({ slug, cta = "Register and pay" }: { slug: string;
           </div>
         </div>
       </details>
-      {state.error && <p className="rounded-2xl bg-red-50 p-3 text-sm font-bold text-red-700">{state.error}</p>}
+      {state.error && <p className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{state.error}</p>}
       <SubmitButton className="btn-primary w-full py-4 text-base">{cta}</SubmitButton>
-      <p className="text-center text-xs text-stone-500">🔒 Only your coach sees these details.</p>
+      <p className="text-center text-xs text-stone-500">Only your coach sees these details.</p>
     </form>
   );
 }

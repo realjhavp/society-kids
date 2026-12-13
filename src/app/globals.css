@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-nunito);
-  --font-display: var(--font-fredoka);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-heading);
 }
 
 @theme {
-  /* Sky blue + sunshine: royal blue brand, deep navy "pine", amber accent. */
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
+  /* Warm and editorial: navy brand on soft paper, serif headings. */
+  --color-brand-50: #f2f5f9;
+  --color-brand-100: #e1e8f1;
+  --color-brand-200: #c3d1e3;
+  --color-brand-300: #9bb1cd;
+  --color-brand-400: #6d8bb2;
+  --color-brand-500: #4a6c97;
+  --color-brand-600: #34557e;
+  --color-brand-700: #274466;
+  --color-brand-800: #1f3652;
+  --color-brand-900: #182a40;
   --color-pine-50: #eef4ff;
   --color-pine-100: #dce7fb;
   --color-pine-200: #b9cdf5;
@@ -27,30 +27,32 @@
   --color-pine-700: #1b3a85;
   --color-pine-800: #162f6b;
   --color-pine-900: #122656;
-  --color-link: #1d4ed8;
-  --color-cream: #f8f9fc;
+  --color-link: #34557e;
+  --color-cream: #f7f3ec;
 }
 
 @layer base {
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; font-weight: 650; }
   ::selection { background: var(--color-brand-200); }
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
-  :root { accent-color: var(--color-brand-600); }
+  :root { accent-color: var(--color-brand-600); --font-heading: var(--font-fraunces); }
   input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
 }
 
-@utility card { @apply rounded-3xl bg-white p-5 shadow-[0_2px_0_0_rgba(20,20,20,0.04),0_8px_24px_-12px_rgba(20,20,20,0.16)] ring-1 ring-stone-200; }
-@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-center leading-tight text-balance text-sm font-bold transition active:scale-[0.97] disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-brand-600 text-white shadow-[0_3px_0_0_var(--color-brand-800)] hover:bg-brand-700; }
-@utility btn-secondary { @apply btn bg-white text-stone-800 ring-2 ring-stone-200 hover:bg-brand-50 hover:ring-brand-200; }
-@utility btn-sun { @apply btn bg-amber-300 text-stone-900 shadow-[0_3px_0_0_var(--color-amber-500)] hover:bg-amber-400; }
-@utility btn-whatsapp { @apply btn bg-green-600 text-white shadow-[0_3px_0_0_var(--color-green-800)] hover:bg-green-700; }
-@utility label { @apply mb-1 block text-sm font-bold text-stone-700; }
-@utility input { @apply w-full rounded-2xl border-2 border-stone-200 bg-white px-3.5 py-2.5 text-base outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100; }
-@utility badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold; }
-@utility chip { @apply inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-stone-700 ring-1 ring-stone-200 transition hover:bg-brand-50 hover:ring-brand-200 active:scale-[0.97]; }
-@utility back-link { @apply -ml-1 inline-flex min-h-10 items-center gap-1 rounded-xl px-1 text-sm font-bold text-stone-500 hover:text-brand-700; }
-@utility link { @apply font-bold text-link underline-offset-4 hover:underline; }
+@utility card { @apply rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-stone-200/80; }
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-center leading-tight text-balance text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+@utility btn-secondary { @apply btn bg-white text-stone-800 ring-1 ring-stone-300 hover:bg-stone-50; }
+@utility btn-sun { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+@utility btn-whatsapp { @apply btn bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-stone-700; }
+@utility input { @apply w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+@utility chip { @apply inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-medium text-stone-700 ring-1 ring-stone-300 transition hover:bg-stone-50 active:scale-[0.98]; }
+@utility back-link { @apply -ml-1 inline-flex min-h-10 items-center gap-1 rounded-lg px-1 text-sm font-medium text-stone-500 hover:text-stone-900; }
+@utility link { @apply font-semibold text-link underline-offset-4 hover:underline; }
+@utility eyebrow { @apply text-xs font-semibold tracking-wide text-stone-500 uppercase; }
+@utility icon-tile { @apply grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100; }
 
 /* Gentle motion. Everything respects reduced-motion preferences. */
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }

@@ -6,6 +6,7 @@ import type { PublicProgram } from "@/lib/types";
 import { activityEmoji } from "@/lib/site";
 import { siteUrl } from "@/lib/coach";
 import { Progress } from "@/components/progress";
+import { MessageCircle } from "lucide-react";
 import { RegisterForm } from "./register-form";
 
 async function load(slug: string) {
@@ -44,31 +45,33 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
   return (
     <div className="mx-auto max-w-lg space-y-5 px-4 py-6 md:grid md:max-w-5xl md:grid-cols-[1.15fr_1fr] md:items-start md:gap-8 md:space-y-0 md:py-10">
       <div className="space-y-5">
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-500 via-brand-400 to-amber-300 p-6 text-white shadow-lg shadow-brand-900/20">
-        <span className="pointer-events-none absolute -right-6 -bottom-8 text-[9rem] leading-none opacity-25 select-none">{emoji}</span>
-        <div className="dots pointer-events-none absolute inset-0 opacity-20" />
-        <span className="badge bg-white/25 text-white backdrop-blur">{p.kind === "camp" ? "🏕️ Camp" : "📆 Regular batch"}{p.activity ? ` · ${p.activity}` : ""}</span>
-        <p className="float mt-4 inline-block text-5xl">{emoji}</p>
-        <h1 className="mt-2 text-3xl font-bold">{p.title}</h1>
-        <p className="mt-1 font-bold text-white/90">with {p.coach_name}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="rounded-2xl bg-white px-3 py-1.5 font-display text-lg font-semibold text-brand-700">{feeLabel(p.fee_rupees, p.fee_period)}</span>
+      <section className="card space-y-5 p-6">
+        <div className="flex items-start gap-4">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-50 text-3xl ring-1 ring-brand-100">{emoji}</span>
+          <div className="min-w-0">
+            <p className="eyebrow">{p.kind === "camp" ? "Camp" : "Regular batch"}{p.activity ? ` · ${p.activity}` : ""}</p>
+            <h1 className="mt-1 text-2xl leading-tight sm:text-3xl">{p.title}</h1>
+            <p className="mt-0.5 text-stone-500">with {p.coach_name}</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <p className="text-2xl font-semibold">{feeLabel(p.fee_rupees, p.fee_period)}</p>
           {left !== null && !full && (
-            <span className="rounded-2xl bg-amber-300 px-3 py-1.5 text-sm font-bold text-stone-900">🎟️ {left} seat{left === 1 ? "" : "s"} left</span>
+            <span className="badge bg-amber-50 text-amber-800 ring-1 ring-amber-200">{left} seat{left === 1 ? "" : "s"} left</span>
           )}
         </div>
         {p.is_open && !full && (
-          <a href="#register" className="btn-sun relative mt-5 w-full sm:w-auto md:hidden">
-            {gathering ? "✋ Join the interest list" : "✏️ Register your child"}
+          <a href="#register" className="btn-primary w-full md:hidden">
+            {gathering ? "Join the interest list" : "Register your child"}
           </a>
         )}
       </section>
 
       {gathering && p.min_kids && (
-        <section className="card space-y-3 bg-amber-50 ring-amber-200">
+        <section className="card space-y-3 ring-amber-200">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xl font-semibold">✋ Starts at {p.min_kids} kids</h2>
-            <span className="text-sm font-bold whitespace-nowrap">{p.seats_taken} of {p.min_kids} joined</span>
+            <h2 className="text-lg">Starts at {p.min_kids} kids</h2>
+            <span className="text-sm font-semibold whitespace-nowrap">{p.seats_taken} of {p.min_kids} joined</span>
           </div>
           <Progress value={p.seats_taken} max={p.min_kids} />
           <p className="text-sm text-stone-700">
@@ -90,8 +93,8 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
         <ul className="grid grid-cols-2 gap-3">
           {facts.map((f) => (
             <li key={f.label} className={`card p-4 ${f.label === "Where" && f.value.length > 24 ? "col-span-2" : ""}`}>
-              <p className="text-xs font-bold uppercase tracking-wide text-stone-400">{f.icon} {f.label}</p>
-              <p className="mt-1 text-sm font-bold text-stone-800">{f.value}</p>
+              <p className="eyebrow">{f.label}</p>
+              <p className="mt-1 text-sm font-medium text-stone-800">{f.value}</p>
             </li>
           ))}
         </ul>
@@ -99,18 +102,18 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
 
       {p.description && (
         <section className="card space-y-2">
-          <h2 className="text-lg font-semibold">What kids will do</h2>
+          <h2 className="text-lg">What kids will do</h2>
           <p className="whitespace-pre-line text-stone-700">{p.description}</p>
         </section>
       )}
 
       <section className="card flex items-center gap-4">
-        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-pine-600 font-display text-xl font-bold text-white ring-4 ring-brand-100">
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-100 text-lg font-semibold text-brand-800">
           {p.coach_name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wide text-stone-400">Your coach</p>
-          <p className="font-display text-lg font-semibold">{p.coach_name}</p>
+          <p className="eyebrow">Your coach</p>
+          <p className="text-lg font-semibold">{p.coach_name}</p>
           <p className="text-sm text-stone-500">You pay {p.coach_name.split(" ")[0]} directly. No middleman.</p>
         </div>
         {p.coach_phone && (
@@ -119,9 +122,9 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
             target="_blank"
             rel="noreferrer"
             aria-label={`Ask ${p.coach_name} on WhatsApp`}
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-green-500 text-xl text-white shadow-md transition active:scale-95"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 transition active:scale-95"
           >
-            💬
+            <MessageCircle className="size-5" />
           </a>
         )}
       </section>
@@ -130,17 +133,17 @@ export default async function PublicProgramPage({ params }: PageProps<"/p/[slug]
 
       <div className="md:sticky md:top-24">
       {!p.is_open ? (
-        <p className="card bg-stone-100 text-center font-bold">Registrations are closed.</p>
+        <p className="card bg-stone-100 text-center font-semibold">Registrations are closed.</p>
       ) : full ? (
         <p className="card bg-stone-100 text-center">This one is full. Please message {p.coach_name} to join the waitlist.</p>
       ) : (
-        <section id="register" className="scroll-mt-20 space-y-3 md:rounded-[2rem] md:bg-gradient-to-br md:from-brand-50 md:to-amber-50 md:p-6 md:ring-1 md:ring-brand-100">
-          <h2 className="text-2xl font-semibold">{gathering ? "Join the interest list ✋" : "Register your child ✏️"}</h2>
+        <section id="register" className="scroll-mt-20 space-y-3">
+          <h2 className="text-2xl">{gathering ? "Join the interest list" : "Register your child"}</h2>
           <RegisterForm slug={slug} cta={gathering ? "Count my child in" : "Register and pay"} />
           <p className="text-center text-xs text-stone-500">
             {gathering
-              ? `💳 No payment now. You'll pay ${p.coach_name} directly by UPI once the batch starts.`
-              : `💳 You'll pay ${p.coach_name} directly by UPI on the next screen.`}
+              ? `No payment now. You'll pay ${p.coach_name} directly by UPI once the batch starts.`
+              : `You'll pay ${p.coach_name} directly by UPI on the next screen.`}
           </p>
         </section>
       )}

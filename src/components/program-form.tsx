@@ -93,10 +93,10 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
         <Step n={3} title="What's the fee?" />
         <div className="flex gap-2">
           <div className="relative flex-1">
-            <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 font-bold text-stone-500">₹</span>
-            <input id="fee_rupees" name="fee_rupees" type="number" inputMode="numeric" min={0} required aria-label="Fee in rupees" placeholder="1500" className="input pl-8 text-lg font-bold" defaultValue={p?.fee_rupees ?? ""} />
+            <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 font-semibold text-stone-500">₹</span>
+            <input id="fee_rupees" name="fee_rupees" type="number" inputMode="numeric" min={0} required aria-label="Fee in rupees" placeholder="1500" className="input pl-8 text-lg font-semibold" defaultValue={p?.fee_rupees ?? ""} />
           </div>
-          <div className="flex rounded-2xl bg-stone-100 p-1 text-sm font-bold" role="radiogroup" aria-label="Fee is">
+          <div className="flex rounded-2xl bg-stone-100 p-1 text-sm font-semibold" role="radiogroup" aria-label="Fee is">
             {([["month", "per month"], ["one_time", "one time"]] as const).map(([v, l]) => (
               <button
                 key={v}
@@ -115,7 +115,7 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
         <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-amber-50 p-3 ring-1 ring-amber-200">
           <input type="checkbox" name="use_min_kids" checked={gather} onChange={(e) => setGather(e.target.checked)} className="mt-0.5" />
           <span className="text-sm">
-            <b>✋ Start only when enough kids sign up</b>
+            <b>Start only when enough kids sign up</b>
             <span className="block text-stone-600">Parents join a list first. Nobody pays until the batch is on.</span>
             {gather && (
               <span className="mt-2 flex items-center gap-2">
@@ -131,8 +131,8 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
 
       {/* Extras */}
       <details className="card group" open={Boolean(p)}>
-        <summary className="flex cursor-pointer list-none items-center justify-between font-bold text-stone-700">
-          <span>➕ More options <span className="font-normal text-stone-500">(venue, dates, ages, seats…)</span></span>
+        <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-stone-700">
+          <span>+ More options <span className="font-normal text-stone-500">(venue, dates, ages, seats…)</span></span>
           <span className="transition group-open:rotate-180">⌄</span>
         </summary>
         <div className="mt-4 space-y-4">
@@ -164,13 +164,13 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
             <label className="label" htmlFor="description">What kids will do</label>
             <textarea id="description" name="description" rows={3} className="input" defaultValue={p?.description} placeholder="What to bring, what they'll learn, your experience…" />
           </div>
-          <label className="flex items-center gap-2 text-sm font-bold">
+          <label className="flex items-center gap-2 text-sm font-semibold">
             <input type="checkbox" name="is_open" defaultChecked={p?.is_open ?? true} /> Accepting registrations
           </label>
         </div>
       </details>
 
-      {state.error && <p className="rounded-2xl bg-red-50 p-3 text-sm font-bold text-red-700">{state.error}</p>}
+      {state.error && <p className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{state.error}</p>}
       <SubmitButton className="btn-primary w-full py-4 text-base">{p ? "Save changes" : "Create and get my link 🎉"}</SubmitButton>
     </form>
   );

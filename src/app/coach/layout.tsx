@@ -12,7 +12,7 @@ export default function CoachLayout({ children }: LayoutProps<"/coach">) {
           <div className="flex items-center gap-2">
             <CoachTopNav />
             <form action="/auth/signout" method="post">
-              <button type="submit" className="rounded-xl px-3 py-2 text-sm font-bold text-stone-500 hover:bg-stone-100/60">Sign out</button>
+              <button type="submit" className="rounded-xl px-3 py-2 text-sm font-semibold text-stone-500 hover:bg-stone-100/60">Sign out</button>
             </form>
           </div>
         </div>

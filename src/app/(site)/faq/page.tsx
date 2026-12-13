@@ -41,11 +41,11 @@ export default function Faq() {
             <h2 className="text-2xl font-semibold">{g.title}</h2>
             {g.items.map(([q, a]) => (
               <details key={q} className="card group p-0 [&_summary::-webkit-details-marker]:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-bold">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-semibold">
                   {q}
                   <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700 transition group-open:rotate-45">+</span>
                 </summary>
-                <div className="px-5 pb-5 text-stone-600 [&_a]:font-bold [&_a]:text-brand-600">{a}</div>
+                <div className="px-5 pb-5 text-stone-600 [&_a]:font-semibold [&_a]:text-brand-600">{a}</div>
               </details>
             ))}
           </section>

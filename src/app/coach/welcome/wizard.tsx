@@ -19,12 +19,12 @@ export function WelcomeWizard({ coach }: { coach: Coach }) {
   return (
     <div className="mx-auto max-w-md space-y-5">
       <div className="space-y-2 text-center">
-        <p className="float inline-block text-5xl">👋</p>
-        <h1 className="text-3xl font-bold">Welcome, coach!</h1>
+        
+        <h1 className="text-3xl font-semibold">Welcome, coach!</h1>
         <p className="text-stone-600">Two quick things, then your first batch. About a minute in all.</p>
       </div>
 
-      <ol className="flex items-center justify-center gap-2 text-xs font-bold" aria-label="Progress">
+      <ol className="flex items-center justify-center gap-2 text-xs font-semibold" aria-label="Progress">
         {["About you", "Getting paid", "First batch"].map((l, i) => (
           <li key={l} className="flex items-center gap-2">
             <span className={`grid size-7 place-items-center rounded-full ${i <= step ? "bg-brand-600 text-white" : "bg-stone-200 text-stone-500"}`}>{i + 1}</span>
@@ -52,7 +52,7 @@ export function WelcomeWizard({ coach }: { coach: Coach }) {
 
         <div className={step === 1 ? "space-y-4" : "hidden"}>
           <div className="rounded-2xl bg-brand-50 p-3 text-sm text-brand-900 ring-1 ring-brand-200">
-            💸 Parents pay <b>straight to your UPI ID</b>. Society Kids never touches the money and takes no cut.
+            Parents pay <b>straight to your UPI ID</b>. Society Kids never touches the money and takes no cut.
           </div>
           <div>
             <label className="label" htmlFor="upi_id">Your UPI ID</label>
@@ -63,9 +63,9 @@ export function WelcomeWizard({ coach }: { coach: Coach }) {
             <label className="label" htmlFor="upi_name">Name on your bank account (optional)</label>
             <input id="upi_name" name="upi_name" className="input" defaultValue={coach.upi_name} />
           </div>
-          {state.error && <p className="rounded-2xl bg-red-50 p-3 text-sm font-bold text-red-700">{state.error}</p>}
+          {state.error && <p className="rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-700">{state.error}</p>}
           <SubmitButton className="btn-primary w-full py-3.5 text-base">Next: create my first batch →</SubmitButton>
-          <button type="button" onClick={() => setStep(0)} className="w-full py-2 text-sm font-bold text-stone-500">← Back</button>
+          <button type="button" onClick={() => setStep(0)} className="w-full py-2 text-sm font-semibold text-stone-500">← Back</button>
         </div>
       </form>
     </div>

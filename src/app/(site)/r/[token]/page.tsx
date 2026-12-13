@@ -1,3 +1,4 @@
+import { Check, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
@@ -55,11 +56,11 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
   return (
     <div className="mx-auto max-w-lg space-y-5 px-4 py-6">
       {isNew && (
-        <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-amber-50 to-brand-50 p-5 text-center ring-1 ring-brand-200">
+        <section className="relative overflow-hidden card p-6 text-center">
           <Confetti />
-          <p className="float text-5xl">🎉</p>
-          <h2 className="mt-2 text-2xl font-bold">{gathering ? `${r.child_name} is on the list!` : `${r.child_name} is in!`}</h2>
-          <p className="mt-1 text-sm text-stone-700">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100"><Check className="size-6" /></span>
+          <h2 className="mt-3 text-2xl">{gathering ? `${r.child_name} is on the list!` : `${r.child_name} is in!`}</h2>
+          <p className="mt-1 text-sm text-stone-600">
             {gathering
               ? "We'll let you know once the batch starts. You'll pay right here."
               : `This page is your link to pay${monthly ? " every month" : ""} and check status.`}
@@ -68,14 +69,18 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
       )}
       {isNew && <HomeScreenTip />}
 
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-pine-700 via-pine-600 to-brand-500 p-6 text-white shadow-lg">
-        <span className="pointer-events-none absolute -right-4 -bottom-6 text-[8rem] leading-none opacity-20 select-none">{activityEmoji(r.program_title)}</span>
-        <span className="badge bg-white/20 text-white">👧 {r.child_name}</span>
-        <h1 className="mt-2 text-3xl font-bold">{r.program_title}</h1>
-        <p className="mt-2 text-sm text-pine-50">
+      <div className="card p-6">
+        <div className="flex items-start gap-4">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-2xl ring-1 ring-brand-100">{activityEmoji(r.program_title)}</span>
+          <div className="min-w-0">
+            <p className="eyebrow">{r.child_name}</p>
+            <h1 className="mt-1 text-2xl leading-tight">{r.program_title}</h1>
+          </div>
+        </div>
+        <p className="mt-4 text-sm text-stone-600">
           {[r.society, r.venue, r.schedule, r.start_date && `from ${dateLabel(r.start_date)}`].filter(Boolean).join(" · ")}
         </p>
-        <p className="mt-1 text-sm font-bold">
+        <p className="mt-1 text-sm font-semibold">
           {feeLabel(r.fee_rupees, r.fee_period)}
           {monthly && `, due by the ${ordinal(r.fee_due_day)} of each month`}
         </p>
@@ -84,10 +89,10 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
       {r.status === "cancelled" ? (
         <p className="card bg-stone-100">This registration was cancelled. Please contact {r.coach_name} if this is a mistake.</p>
       ) : gathering ? (
-        <section className="card space-y-3 bg-amber-50 ring-amber-200">
+        <section className="card space-y-3 ring-amber-200">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xl font-semibold">✋ Waiting for {r.min_kids ?? "more"} kids</h2>
-            {r.min_kids && <span className="text-sm font-bold whitespace-nowrap">{r.kids_count} of {r.min_kids} joined</span>}
+            <h2 className="text-lg">Waiting for {r.min_kids ?? "more"} kids</h2>
+            {r.min_kids && <span className="text-sm font-semibold whitespace-nowrap">{r.kids_count} of {r.min_kids} joined</span>}
           </div>
           {r.min_kids && <Progress value={r.kids_count} max={r.min_kids} />}
           <p className="text-sm text-stone-700">
@@ -104,30 +109,33 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
         </section>
       ) : !toPay ? (
         periods.some((p) => statusOf(p) === "claimed") ? (
-          <section className="card space-y-1 bg-amber-50 text-center ring-amber-200">
-            <p className="text-4xl">⏳</p>
-            <h2 className="text-xl font-bold">Thanks! Payment sent</h2>
+          <section className="card space-y-1 text-center">
+            <span className="mx-auto grid size-12 place-items-center rounded-full bg-amber-50 text-amber-600 ring-1 ring-amber-100"><Clock className="size-6" /></span>
+            <h2 className="pt-2 text-xl">Thanks! Payment sent</h2>
             <p className="text-sm text-stone-600">{r.coach_name} will confirm it shortly. Nothing else to do.</p>
           </section>
         ) : (
-          <section className="relative overflow-hidden card space-y-1 bg-green-50 text-center ring-green-200">
-            <p className="text-4xl">✅</p>
-            <h2 className="text-xl font-bold text-green-900">All paid up!</h2>
-            <p className="text-sm text-green-800">See you at {r.schedule || "the next class"}. 👋</p>
+          <section className="card space-y-1 text-center">
+            <span className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100"><Check className="size-6" /></span>
+            <h2 className="pt-2 text-xl">All paid up</h2>
+            <p className="text-sm text-stone-600">See you at {r.schedule || "the next class"}.</p>
           </section>
         )
       ) : canPayUpi ? (
         <section className="card space-y-4">
           <div className="flex items-baseline justify-between">
-            <h2 className="text-2xl font-semibold">Pay {rupees(r.fee_rupees)}</h2>
+            <h2 className="text-2xl">Pay {rupees(r.fee_rupees)}</h2>
             <span className="text-sm text-stone-500">{toPay === ONCE ? "One-time fee" : monthLabel(toPay)}</span>
           </div>
-          <ol className="grid grid-cols-3 gap-2 text-center text-xs font-bold text-stone-600">
-            <li className="rounded-2xl bg-brand-50 p-2"><span className="block text-lg">👆</span>Tap Pay</li>
-            <li className="rounded-2xl bg-brand-50 p-2"><span className="block text-lg">📱</span>Pay in UPI app</li>
-            <li className="rounded-2xl bg-brand-50 p-2"><span className="block text-lg">✅</span>Tap &quot;I&apos;ve paid&quot;</li>
+          <ol className="grid grid-cols-3 gap-2 text-xs text-stone-600">
+            {["Tap Pay", "Pay in your UPI app", "Come back, tap “I’ve paid”"].map((t, i) => (
+              <li key={t} className="rounded-xl bg-stone-50 p-2.5 ring-1 ring-stone-200">
+                <span className="block font-semibold text-brand-700">{i + 1}</span>
+                {t}
+              </li>
+            ))}
           </ol>
-          <a href={pay} className="btn-primary w-full py-4 text-base">💸 Pay {rupees(r.fee_rupees)} with any UPI app</a>
+          <a href={pay} className="btn-primary w-full py-4 text-base">Pay {rupees(r.fee_rupees)} with any UPI app</a>
           <div className="space-y-2 text-center text-sm text-stone-600">
             <div className="hidden sm:block">
               <p>On a computer? Scan with your phone:</p>
@@ -135,7 +143,7 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
               <img src={qr} alt="UPI QR code" className="mx-auto size-48" />
             </div>
             <details className="sm:hidden">
-              <summary className="cursor-pointer py-2 font-bold text-stone-600">Paying from another phone? Show QR code</summary>
+              <summary className="cursor-pointer py-2 font-medium text-stone-600">Paying from another phone? Show QR code</summary>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={qr} alt="UPI QR code" className="mx-auto mt-2 size-52" />
             </details>
@@ -175,7 +183,7 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
           rel="noreferrer"
           className="btn-whatsapp w-full"
         >
-          💬 Message {r.coach_name} on WhatsApp
+          Message {r.coach_name} on WhatsApp
         </a>
       )}
     </div>

@@ -22,14 +22,14 @@ export function ReminderRunner({ items }: { items: ReminderItem[] }) {
       <div className="card space-y-2 bg-green-50 text-center ring-green-200">
         <p className="text-4xl">🎉</p>
         <p className="font-display text-xl font-semibold text-green-900">All {items.length} reminders sent</p>
-        <button type="button" onClick={() => { setI(-1); setOpened(false); }} className="text-sm font-bold text-green-800">Done</button>
+        <button type="button" onClick={() => { setI(-1); setOpened(false); }} className="text-sm font-semibold text-green-800">Done</button>
       </div>
     );
   }
   const it = items[i];
   return (
     <div className="card space-y-3 ring-2 ring-green-400">
-      <div className="flex items-center justify-between text-sm font-bold text-stone-500">
+      <div className="flex items-center justify-between text-sm font-semibold text-stone-500">
         <span>Reminder {i + 1} of {items.length}</span>
         <button type="button" onClick={() => { setI(-1); setOpened(false); }} className="min-h-10 px-2">Stop</button>
       </div>
@@ -41,15 +41,15 @@ export function ReminderRunner({ items }: { items: ReminderItem[] }) {
           <p className="font-display text-xl font-semibold">{it.child}</p>
           <p className="truncate text-sm text-stone-500">{it.detail}</p>
         </div>
-        <p className="shrink-0 font-bold">{it.amount}</p>
+        <p className="shrink-0 font-semibold">{it.amount}</p>
       </div>
       {!opened ? (
-        <a href={it.href} target="_blank" rel="noreferrer" onClick={() => setOpened(true)} className="btn-whatsapp w-full py-3.5 text-base">💬 Open WhatsApp</a>
+        <a href={it.href} target="_blank" rel="noreferrer" onClick={() => setOpened(true)} className="btn-whatsapp w-full py-3.5 text-base">Open WhatsApp</a>
       ) : (
         <div className="grid grid-cols-[1fr_2fr] gap-2">
           <a href={it.href} target="_blank" rel="noreferrer" className="btn-secondary">Again</a>
           <button type="button" onClick={() => { setI(i + 1); setOpened(false); }} className="btn-primary">
-            {i + 1 < items.length ? "Sent ✓ Next parent →" : "Sent ✓ Finish"}
+            {i + 1 < items.length ? "Sent. Next parent →" : "Sent. Finish"}
           </button>
         </div>
       )}

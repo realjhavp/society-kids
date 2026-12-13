@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
-const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight: ["500", "600", "700"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Society Kids", template: "%s · Society Kids" },
@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Society Kids", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#2563eb", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#34557e", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${nunito.variable} ${fredoka.variable} h-full antialiased`}>
+    <html lang="en-IN" className={`${inter.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-cream text-stone-900">{children}</body>
     </html>
   );

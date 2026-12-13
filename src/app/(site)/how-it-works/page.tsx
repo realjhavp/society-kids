@@ -25,11 +25,11 @@ const PARENT = [
 
 function Steps({ steps, color }: { steps: typeof COACH; color: string }) {
   return (
-    <ol className="relative space-y-4 border-l-4 border-dashed border-stone-200 pl-6">
+    <ol className="relative space-y-4 border-l-2 border-stone-200 pl-6">
       {steps.map((s, i) => (
         <li key={s.title} className="card relative">
-          <span className={`absolute top-5 -left-[2.65rem] grid size-8 place-items-center rounded-full font-display text-sm font-bold text-white ${color}`}>{i + 1}</span>
-          <p className="font-display text-lg font-semibold">{s.icon} {s.title}</p>
+          <span className={`absolute top-5 -left-[2.55rem] grid size-8 place-items-center rounded-full text-sm font-semibold text-white bg-brand-600`}>{i + 1}</span>
+          <p className="text-lg font-semibold">{s.title}</p>
           <p className="mt-1 text-sm text-stone-600">{s.text}</p>
         </li>
       ))}
