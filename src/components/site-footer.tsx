@@ -5,7 +5,7 @@ import { LogoMark } from "./logo";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-stone-200 bg-white text-stone-600">
+    <footer className="mt-16 border-t print:hidden border-stone-200 bg-white text-stone-600">
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div className="col-span-2 space-y-3 sm:col-span-1">
           <div className="flex items-center gap-2">

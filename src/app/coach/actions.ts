@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireCoach } from "@/lib/coach";
 import { isValidPhone, normalizePhone, slugify } from "@/lib/format";
+import { ADMIN_EMAIL } from "@/lib/plan";
 
 export type FormState = { error?: string; ok?: boolean };
 
@@ -143,4 +144,39 @@ export async function saveAttendance(programId: string, day: string, form: FormD
   if (rows.length) await supabase.from("attendance").upsert(rows, { onConflict: "enrollment_id,day" });
   revalidatePath(`/coach/programs/${programId}/attendance`);
   redirect(`/coach/programs/${programId}/attendance?day=${day}&saved=1`);
+}
+
+export async function claimSubscription(_: FormState, form: FormData): Promise<FormState> {
+  const { supabase } = await requireCoach();
+  const months = Number(str(form, "months")) === 12 ? 12 : 1;
+  const { error } = await supabase.rpc("claim_subscription", { p_months: months, p_ref: str(form, "ref", 40) });
+  if (error) return { error: error.message };
+  revalidatePath("/coach/plan");
+  return { ok: true };
+}
+
+async function requireAdmin() {
+  const { supabase } = await requireCoach();
+  const { data } = await supabase.auth.getClaims();
+  if (data?.claims?.email !== ADMIN_EMAIL) redirect("/coach");
+  return supabase;
+}
+
+export async function decideSubscription(form: FormData) {
+  const supabase = await requireAdmin();
+  await supabase.rpc("admin_decide_payment", { p_id: str(form, "id"), p_approve: str(form, "approve") === "1" });
+  revalidatePath("/coach/admin");
+}
+
+export async function setPro(form: FormData) {
+  const supabase = await requireAdmin();
+  const months = Number(str(form, "months"));
+  let until: string | null = null;
+  if (months > 0) {
+    const d = new Date();
+    d.setMonth(d.getMonth() + months);
+    until = d.toISOString().slice(0, 10);
+  }
+  await supabase.rpc("admin_set_pro", { p_coach: str(form, "coach"), p_until: until });
+  revalidatePath("/coach/admin");
 }

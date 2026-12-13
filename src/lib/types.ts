@@ -11,9 +11,10 @@ export type Payment = {
   status: "claimed" | "paid";
   ref: string;
   paid_at: string | null;
+  created_at: string;
 };
 
-export type Coach = { id: string; name: string; phone: string; upi_id: string; upi_name: string };
+export type Coach = { id: string; name: string; phone: string; upi_id: string; upi_name: string; pro_until: string | null };
 
 export type Program = {
   id: string;

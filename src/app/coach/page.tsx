@@ -72,7 +72,10 @@ export default async function CoachHome() {
       )}
 
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <h2 className="hidden text-xl md:block">Your batches</h2>
+        <div className="flex items-baseline justify-between gap-4 md:justify-start">
+          <h2 className="text-xl">Your batches</h2>
+          <Link href="/coach/report" className="link text-sm">Income report</Link>
+        </div>
         <Link href="/coach/programs/new" className="btn-primary w-full py-3 text-base md:w-auto md:px-5"><Plus className="size-4" /> New batch or camp</Link>
       </div>
 

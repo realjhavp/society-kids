@@ -1,5 +1,6 @@
 import { Check, Clock } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import { createClient } from "@/lib/supabase/server";
@@ -28,10 +29,12 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
   const { token } = await params;
   const { new: isNew } = await searchParams;
   const supabase = await createClient();
-  const [{ data }, { data: payData }] = await Promise.all([
+  const [{ data }, { data: payData }, { data: receipts }] = await Promise.all([
     supabase.rpc("get_registration", { p_token: token }),
     supabase.rpc("get_registration_payments", { p_token: token }),
+    supabase.rpc("registration_has_receipts", { p_token: token }),
   ]);
+  const hasReceipts = receipts === true;
   const r = (data as Registration[] | null)?.[0];
   if (!r) notFound();
   const base = await siteUrl();
@@ -119,6 +122,7 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
             <span className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100"><Check className="size-6" /></span>
             <h2 className="pt-2 text-xl">All paid up</h2>
             <p className="text-sm text-stone-600">See you at {r.schedule || "the next class"}.</p>
+            {hasReceipts && !monthly && <Link href={`/r/${token}/receipt/once`} className="link inline-block pt-2 text-sm">View receipt</Link>}
           </section>
         )
       ) : canPayUpi ? (
@@ -168,7 +172,10 @@ export default async function RegistrationPage({ params, searchParams }: PagePro
               return (
                 <li key={p} className="flex items-center justify-between py-2.5">
                   <span className="flex items-center gap-2"><span>{s === "paid" ? "✅" : s === "claimed" ? "⏳" : "🗓️"}</span>{monthLabel(p)}</span>
-                  <span className={`badge ${BADGE[s]}`}>{LABEL[s]}</span>
+                  <span className="flex items-center gap-3">
+                    {hasReceipts && s === "paid" && <Link href={`/r/${token}/receipt/${p}`} className="link text-xs">Receipt</Link>}
+                    <span className={`badge ${BADGE[s]}`}>{LABEL[s]}</span>
+                  </span>
                 </li>
               );
             })}
