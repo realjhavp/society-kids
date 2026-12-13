@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
+const atkinson = Atkinson_Hyperlegible_Next({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Society Kids", template: "%s · Society Kids" },
@@ -11,11 +10,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Society Kids", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#34557e", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1f4e79", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="en-IN" className={`${atkinson.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-cream text-stone-900">{children}</body>
     </html>
   );

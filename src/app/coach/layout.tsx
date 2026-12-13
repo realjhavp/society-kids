@@ -6,13 +6,13 @@ import { INFO_LINKS } from "@/lib/site";
 export default function CoachLayout({ children }: LayoutProps<"/coach">) {
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-cream/85 backdrop-blur">
+      <header className="sticky top-0 z-30 band shadow-sm">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
-          <Logo href="/coach" />
+          <Logo href="/coach" light />
           <div className="flex items-center gap-2">
             <CoachTopNav />
             <form action="/auth/signout" method="post">
-              <button type="submit" className="rounded-xl px-3 py-2 text-sm font-semibold text-stone-500 hover:bg-stone-100/60">Sign out</button>
+              <button type="submit" className="rounded-xl px-3 py-2 text-sm font-bold text-white/85 hover:bg-white/10">Sign out</button>
             </form>
           </div>
         </div>

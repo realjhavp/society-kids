@@ -1,10 +1,10 @@
 export function InfoPage({ title, intro, children }: { emoji?: string; title: string; intro?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div>
-      <section className="border-b border-stone-200/70 bg-white">
-        <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:py-20">
+      <section className="band band-curve">
+        <div className="mx-auto max-w-3xl px-4 pt-10 pb-20 text-center sm:pt-14 sm:pb-24">
           <h1 className="text-4xl text-balance sm:text-5xl">{title}</h1>
-          {intro && <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-stone-600">{intro}</p>}
+          {intro && <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-white/90">{intro}</p>}
         </div>
       </section>
       <div className="mx-auto max-w-3xl px-4 py-12">{children}</div>

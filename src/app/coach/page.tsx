@@ -30,9 +30,9 @@ export default async function CoachHome() {
 
   return (
     <div className="space-y-5">
-      <section className="space-y-5">
+      <section className="band space-y-5 rounded-[28px] p-5 sm:p-6">
         <div>
-          <p className="text-sm text-stone-500">{greeting()},</p>
+          <p className="text-sm text-white/80">{greeting()},</p>
           <h1 className="text-3xl">Coach {coach.name.split(" ")[0] || ""}</h1>
         </div>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -41,8 +41,8 @@ export default async function CoachHome() {
             { n: enrollments.length, label: "Kids enrolled" },
             { n: unpaidNow + toConfirm, label: "Fees pending" },
           ].map((s) => (
-            <div key={s.label} className="card p-4">
-              <p className="text-xs text-stone-500">{s.label}</p>
+            <div key={s.label} className="rounded-2xl bg-white/12 p-4 ring-1 ring-white/15">
+              <p className="text-xs text-white/80">{s.label}</p>
               <p className="mt-1 text-3xl font-semibold tracking-tight">{s.n}</p>
             </div>
           ))}

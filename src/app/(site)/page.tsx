@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { LogoMark } from "@/components/logo";
+import { SocietyScene } from "@/components/society-scene";
 
 const FEATURES = [
   { icon: Link2, title: "One sign-up link", text: "Every batch or camp gets its own page with schedule, fee and seats left. Share it in the society group." },
@@ -28,29 +29,51 @@ export default function Home() {
   return (
     <div className="overflow-hidden">
       {/* Hero */}
-      <section className="border-b border-stone-200/70 bg-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-[1.15fr_1fr] md:py-24">
+      <section className="band band-curve">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 pt-8 pb-20 md:grid-cols-[1.1fr_1fr] md:pt-12 md:pb-28">
           <div className="rise space-y-6">
-            <span className="badge bg-brand-50 px-3 py-1 text-brand-700 ring-1 ring-brand-100">For coaches who teach inside societies</span>
-            <h1 className="text-[2.6rem] leading-[1.05] sm:text-6xl">
-              The free back office for <span className="text-brand-600">society coaches.</span>
+            <h1 className="text-[2.5rem] leading-[1.08] sm:text-[3.2rem]">
+              The free back office for society coaches
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-stone-600">
+            <p className="max-w-xl text-lg leading-relaxed text-white/90">
               Sign-ups, UPI fees, attendance and WhatsApp reminders in one calm place. Your parents stay yours, and you keep 100% of your fees.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/login" className="btn-primary px-6 text-base">
+              <Link href="/login" className="btn-sun px-6 text-base">
                 Get started free <ArrowRight className="size-4" />
               </Link>
-              <Link href="/how-it-works" className="btn-secondary px-6 text-base">See how it works</Link>
+              <Link href="/how-it-works" className="btn px-6 text-base text-white ring-2 ring-white/40 hover:bg-white/10">See how it works</Link>
             </div>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-600">
-              {["Free for coaches", "No commission", "Nothing for parents to install"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-brand-600" /> {t}</li>
-              ))}
-            </ul>
+            <p className="text-sm text-white/85">Free for coaches. No commission. Nothing for parents to install.</p>
           </div>
-          <PhonePreview />
+          <div className="rise overflow-hidden rounded-[28px] bg-white/10 p-5 ring-1 ring-white/20 [animation-delay:150ms]">
+            <div className="rounded-[20px] bg-cream px-4 pt-4">
+              <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
+                <span className="grid size-10 place-items-center rounded-xl bg-brand-100 text-xl">♟️</span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-bold text-stone-900">Chess for Beginners</p>
+                  <p className="text-sm text-stone-500">Green Meadows · ₹1,500 / month</p>
+                </div>
+                <span className="badge bg-emerald-50 text-emerald-700">8 kids</span>
+              </div>
+              <div className="mt-2 flex items-center gap-2 rounded-2xl bg-white p-3 text-sm text-stone-700 shadow-sm">
+                <span className="grid size-6 place-items-center rounded-full bg-emerald-500 text-white"><Check className="size-4" /></span>
+                Aarav paid ₹1,500 by UPI
+              </div>
+              <SocietyScene className="mt-2 h-28 w-full" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* For parents callout */}
+      <section className="relative mx-auto -mt-10 max-w-5xl px-4">
+        <div className="flex flex-col gap-4 rounded-[22px] bg-[#fdf3e3] p-6 shadow-[0_4px_16px_rgba(29,36,40,0.06)] sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-xl">Got a link from your child&apos;s coach?</h2>
+            <p className="mt-1 text-stone-700">Just open it. Parents don&apos;t need an app or an account to sign up or pay.</p>
+          </div>
+          <Link href="/how-it-works" className="btn-primary shrink-0">How it works for parents</Link>
         </div>
       </section>
 
@@ -163,36 +186,6 @@ export default function Home() {
           <Link href="/login" className="btn-primary mt-7 px-8 text-base">Start free <ArrowRight className="size-4" /></Link>
         </div>
       </section>
-    </div>
-  );
-}
-
-function PhonePreview() {
-  return (
-    <div className="rise relative mx-auto w-full max-w-[19rem] [animation-delay:150ms]">
-      <div className="absolute -top-5 -left-8 z-10 flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-medium shadow-lg ring-1 ring-stone-200">
-        <span className="grid size-5 place-items-center rounded-full bg-emerald-500 text-white"><Check className="size-3.5" /></span>
-        Aarav paid ₹1,500
-      </div>
-      <div className="rounded-[2.5rem] bg-white p-2.5 shadow-[0_30px_60px_-20px_rgba(16,24,40,0.25)] ring-1 ring-stone-200">
-        <div className="space-y-3 rounded-[2rem] bg-cream p-4">
-          <div className="rounded-2xl bg-white p-4 ring-1 ring-stone-200">
-            <p className="eyebrow">Regular batch · chess</p>
-            <p className="mt-1.5 text-xl font-semibold">Chess for Beginners</p>
-            <p className="text-sm text-stone-500">with Coach Priya</p>
-            <p className="mt-3 text-lg font-semibold">₹1,500 <span className="text-sm font-normal text-stone-500">/ month</span></p>
-          </div>
-          <dl className="grid grid-cols-2 gap-2 text-xs">
-            {[["Where", "Green Meadows"], ["When", "Sat & Sun, 5 pm"], ["Ages", "6 to 12"], ["Seats", "3 left"]].map(([k, v]) => (
-              <div key={k} className="rounded-xl bg-white p-2.5 ring-1 ring-stone-200">
-                <dt className="text-stone-500">{k}</dt>
-                <dd className="font-semibold text-stone-800">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="btn-primary w-full">Register and pay</div>
-        </div>
-      </div>
     </div>
   );
 }

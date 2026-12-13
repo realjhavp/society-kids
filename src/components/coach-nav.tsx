@@ -22,12 +22,12 @@ function TopNavLive() {
 
 function TopNav({ path }: { path: string }) {
   return (
-    <nav className="hidden items-center gap-1 text-sm font-medium sm:flex">
+    <nav className="hidden items-center gap-1 text-sm font-bold sm:flex">
       {ITEMS.map((i) => (
         <Link
           key={i.href}
           href={i.href}
-          className={`rounded-lg px-3 py-2 ${i.match(path) ? "bg-brand-100 text-brand-700" : "text-stone-600 hover:bg-stone-100/60"}`}
+          className={`rounded-lg px-3 py-2 ${i.match(path) ? "bg-white/20 text-white" : "text-white/85 hover:bg-white/10"}`}
         >
           {i.label}
         </Link>
@@ -52,7 +52,7 @@ function BottomNav({ path }: { path: string }) {
           const on = i.match(path);
           return (
             <li key={i.href}>
-              <Link href={i.href} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${on ? "text-brand-700" : "text-stone-500"}`}>
+              <Link href={i.href} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold ${on ? "text-brand-600" : "text-stone-500"}`}>
                 <span className={`grid h-8 w-12 place-items-center rounded-full ${on ? "bg-brand-100" : ""}`}><i.icon className="size-5" strokeWidth={on ? 2.25 : 1.75} /></span>
                 {i.label}
               </Link>
