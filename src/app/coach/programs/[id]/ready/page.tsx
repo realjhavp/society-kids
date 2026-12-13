@@ -30,7 +30,7 @@ export default async function ReadyPage({ params }: PageProps<"/coach/programs/[
 
       <section className="space-y-2">
         <p className="text-sm font-semibold text-stone-500">Message preview</p>
-        <div className="relative rounded-3xl rounded-tl-md bg-[#dcf8c6] p-4 text-sm whitespace-pre-line text-stone-800 shadow-sm">
+        <div className="relative rounded-3xl rounded-tl-md bg-emerald-100 p-4 text-sm whitespace-pre-line text-stone-800 shadow-sm">
           {text}
         </div>
       </section>

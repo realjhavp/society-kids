@@ -39,7 +39,7 @@ export default async function ProfilePage() {
           <p className="font-semibold">{pro ? "Society Kids Pro" : "Free plan"}</p>
           <p className="text-sm text-stone-500">{pro ? `Active until ${dateLabel(coach.pro_until!)}` : "Upgrade for receipts and income reports"}</p>
         </div>
-        <ChevronRight className="size-5 text-stone-400" />
+        <ChevronRight className="size-5 text-stone-500" />
       </Link>
       {admin && <Link href="/coach/admin" className="btn-secondary w-full">Open admin</Link>}
     </div>

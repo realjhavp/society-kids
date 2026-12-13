@@ -67,7 +67,7 @@ export default async function CoachHome() {
             {toConfirm > 0 && `${toConfirm} say they've paid and need your confirmation.`}
           </p>
           </div>
-          <ChevronRight className="size-5 text-stone-400" />
+          <ChevronRight className="size-5 text-stone-500" />
         </Link>
       )}
 

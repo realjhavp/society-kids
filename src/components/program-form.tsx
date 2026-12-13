@@ -104,7 +104,7 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
                 role="radio"
                 aria-checked={feePeriod === v}
                 onClick={() => { setFeePeriod(v); setKind(v === "one_time" ? "camp" : "batch"); }}
-                className={`rounded-xl px-3 transition ${feePeriod === v ? "bg-white text-brand-700 shadow-sm" : "text-stone-500"}`}
+                className={`rounded-xl px-3 transition ${feePeriod === v ? "bg-surface text-brand-700 shadow-sm" : "text-stone-500"}`}
               >
                 {l}
               </button>

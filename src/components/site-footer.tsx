@@ -5,12 +5,12 @@ import { LogoMark } from "./logo";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t print:hidden border-stone-200 bg-white text-stone-600">
+    <footer className="mt-16 border-t print:hidden border-stone-200 bg-surface text-stone-600">
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div className="col-span-2 space-y-3 sm:col-span-1">
           <div className="flex items-center gap-2">
             <LogoMark className="size-8" />
-            <span className="font-display text-lg font-semibold text-stone-900">Society<span className="text-brand-400">Kids</span></span>
+            <span className="font-display text-lg font-semibold text-stone-900">Society<span className="text-brand-700">Kids</span></span>
           </div>
           <p className="max-w-xs text-sm text-stone-500">
             The free back office for independent coaches who teach inside societies. You keep your parents and 100% of your fees.
@@ -41,7 +41,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-stone-200">
-        <p className="mx-auto max-w-5xl px-4 py-4 text-xs text-stone-400">
+        <p className="mx-auto max-w-5xl px-4 py-4 text-xs text-stone-500">
           © 2026 Society Kids · Made with in Bengaluru
         </p>
       </div>

@@ -13,7 +13,7 @@ export function HomeScreenTip() {
   }, []);
   if (!os || os === "installed" || os === "other") return null;
   return (
-    <div className="flex items-start gap-3 rounded-3xl bg-white p-4 text-sm ring-1 ring-stone-200">
+    <div className="flex items-start gap-3 rounded-3xl bg-surface p-4 text-sm ring-1 ring-stone-200">
       <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand-100 text-xl">📲</span>
       <p className="text-stone-700">
         <b>Keep this page one tap away.</b>{" "}

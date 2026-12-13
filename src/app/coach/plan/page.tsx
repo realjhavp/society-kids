@@ -44,7 +44,7 @@ export default async function PlanPage({ searchParams }: PageProps<"/coach/plan"
           <p className="text-3xl font-semibold">₹0</p>
           <ul className="space-y-2.5 text-sm text-stone-700">
             {FREE.map((t) => (
-              <li key={t} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-stone-400" /> {t}</li>
+              <li key={t} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-stone-500" /> {t}</li>
             ))}
           </ul>
         </section>
@@ -55,9 +55,9 @@ export default async function PlanPage({ searchParams }: PageProps<"/coach/plan"
           </div>
           <p className="text-3xl font-semibold">₹299 <span className="text-base font-normal text-stone-500">/ month</span></p>
           <ul className="space-y-2.5 text-sm text-stone-700">
-            <li className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-brand-600" /> Everything in Free</li>
+            <li className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-brand-700" /> Everything in Free</li>
             {PRO_FEATURES.map((f) => (
-              <li key={f.title} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-brand-600" /> <span><b className="font-semibold">{f.title}.</b> {f.text}</span></li>
+              <li key={f.title} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-brand-700" /> <span><b className="font-semibold">{f.title}.</b> {f.text}</span></li>
             ))}
           </ul>
           {pro && <Link href="/coach/report" className="btn-secondary w-full">Open your income report</Link>}
@@ -84,7 +84,7 @@ export default async function PlanPage({ searchParams }: PageProps<"/coach/plan"
                 href={`/coach/plan?months=${p.months}`}
                 scroll={false}
                 aria-current={p.months === plan.months ? "true" : undefined}
-                className={`rounded-xl p-3 ring-1 transition ${p.months === plan.months ? "bg-brand-50 ring-2 ring-brand-500" : "bg-white ring-stone-300 hover:bg-stone-50"}`}
+                className={`rounded-xl p-3 ring-1 transition ${p.months === plan.months ? "bg-brand-50 ring-2 ring-brand-500" : "bg-surface ring-stone-300 hover:bg-stone-50"}`}
               >
                 <p className="font-semibold">{p.label}</p>
                 <p className="text-sm text-stone-600">{p.note}</p>

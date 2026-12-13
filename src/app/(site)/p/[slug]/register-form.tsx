@@ -46,7 +46,7 @@ export function RegisterForm({ slug, cta = "Register and pay" }: { slug: string;
       </div>
       <details className="group rounded-2xl bg-stone-50 ring-1 ring-stone-200">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-sm font-medium text-stone-600">
-          + Add age, flat or a note <span className="font-normal text-stone-400">optional</span>
+          + Add age, flat or a note <span className="font-normal text-stone-500">optional</span>
         </summary>
         <div className="space-y-3 px-4 pb-4">
           <div className="grid grid-cols-3 gap-3">

@@ -28,7 +28,7 @@ export function WelcomeWizard({ coach }: { coach: Coach }) {
         {["About you", "Getting paid", "First batch"].map((l, i) => (
           <li key={l} className="flex items-center gap-2">
             <span className={`grid size-7 place-items-center rounded-full ${i <= step ? "bg-brand-600 text-white" : "bg-stone-200 text-stone-500"}`}>{i + 1}</span>
-            <span className={i <= step ? "text-stone-800" : "text-stone-400"}>{l}</span>
+            <span className={i <= step ? "text-stone-800" : "text-stone-500"}>{l}</span>
             {i < 2 && <span className="h-0.5 w-4 bg-stone-200" />}
           </li>
         ))}

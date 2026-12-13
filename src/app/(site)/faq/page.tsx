@@ -45,7 +45,7 @@ export default function Faq() {
                   {q}
                   <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700 transition group-open:rotate-45">+</span>
                 </summary>
-                <div className="px-5 pb-5 text-stone-600 [&_a]:font-semibold [&_a]:text-brand-600">{a}</div>
+                <div className="px-5 pb-5 text-stone-600 [&_a]:font-semibold [&_a]:text-brand-700">{a}</div>
               </details>
             ))}
           </section>

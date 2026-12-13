@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-inter);
   --font-display: var(--font-heading);
@@ -29,6 +31,8 @@
   --color-pine-900: #0f2a43;
   --color-link: #1f4e79;
   --color-cream: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-stone-500: #6b6560;
 }
 
 @layer base {
@@ -39,22 +43,22 @@
   input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
 }
 
-@utility card { @apply rounded-[22px] bg-white p-5 shadow-[0_1px_2px_rgba(29,36,40,0.05),0_4px_16px_rgba(29,36,40,0.05)]; }
+@utility card { @apply rounded-[22px] bg-surface p-5 shadow-[0_1px_2px_rgba(29,36,40,0.05),0_4px_16px_rgba(29,36,40,0.05)]; }
 @utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-center leading-tight text-balance text-[15px] font-bold transition active:scale-[0.98] disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
-@utility btn-secondary { @apply btn bg-brand-100 text-brand-700 hover:bg-brand-200; }
-@utility btn-sun { @apply btn bg-white text-brand-600 hover:bg-brand-50; }
+@utility btn-primary { @apply btn bg-brand-600 text-white hover:brightness-110; }
+@utility btn-secondary { @apply btn bg-brand-100 text-brand-700 hover:brightness-95 dark:hover:brightness-125; }
+@utility btn-sun { @apply btn bg-white text-[#1f4e79] hover:bg-[#eef4fa]; }
 @utility btn-whatsapp { @apply btn bg-emerald-50 text-emerald-800 hover:bg-emerald-100; }
 @utility band { background-image: linear-gradient(160deg, var(--color-brand-600) 0%, var(--color-pine-500) 100%); color: white; }
 @utility band-curve { border-bottom-left-radius: 50% 2.5rem; border-bottom-right-radius: 50% 2.5rem; }
 @utility label { @apply mb-1.5 block text-sm font-medium text-stone-700; }
-@utility input { @apply w-full rounded-2xl border border-stone-300 bg-white px-3.5 py-2.5 text-base outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+@utility input { @apply w-full rounded-2xl border border-stone-300 bg-surface px-3.5 py-2.5 text-base outline-none transition placeholder:text-stone-500 focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
 @utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
-@utility chip { @apply inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-semibold text-stone-700 ring-1 ring-stone-200 transition hover:bg-stone-50 active:scale-[0.98]; }
+@utility chip { @apply inline-flex min-h-10 items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-sm font-semibold text-stone-700 ring-1 ring-stone-200 transition hover:bg-stone-50 active:scale-[0.98]; }
 @utility back-link { @apply -ml-1 inline-flex min-h-10 items-center gap-1 rounded-lg px-1 text-sm font-medium text-stone-500 hover:text-stone-900; }
 @utility link { @apply font-semibold text-link underline-offset-4 hover:underline; }
-@utility eyebrow { @apply text-[13px] font-bold tracking-[0.06em] text-brand-600 uppercase; }
-@utility icon-tile { @apply grid size-11 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-600; }
+@utility eyebrow { @apply text-[13px] font-bold tracking-[0.06em] text-brand-700 uppercase; }
+@utility icon-tile { @apply grid size-11 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700; }
 
 /* Gentle motion. Everything respects reduced-motion preferences. */
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }
@@ -77,3 +81,32 @@
 @keyframes confetti-fall { 0% { transform: translateY(-20px) rotate(0); opacity: 1; } 100% { transform: translateY(260px) rotate(540deg); opacity: 0; } }
 .confetti span { position: absolute; top: 0; width: 8px; height: 12px; border-radius: 2px; animation: confetti-fall 2s ease-in both; }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+
+/* Dark mode: the same classes, remapped colours. Toggled by the .dark class on <html>. */
+.dark {
+  color-scheme: dark;
+  --color-cream: #0f1419;
+  --color-surface: #171d24;
+  --color-stone-50: #1c232b; --color-stone-100: #232b34; --color-stone-200: #2e3741; --color-stone-300: #3d4752;
+  --color-stone-400: #7a8592; --color-stone-500: #9ca6b2; --color-stone-600: #b8c1cb; --color-stone-700: #cfd6de;
+  --color-stone-800: #e3e8ed; --color-stone-900: #f2f5f8;
+  --color-brand-50: #142130; --color-brand-100: #1b2d40; --color-brand-200: #26415d; --color-brand-300: #3a6088;
+  --color-brand-400: #6b98c6; --color-brand-500: #5b93cc; --color-brand-600: #3a78b6; --color-brand-700: #a9cbed;
+  --color-brand-800: #c6dcf2; --color-brand-900: #e1edf9;
+  --color-link: #8dbbe8;
+  --color-amber-50: #2a2111; --color-amber-100: #382b13; --color-amber-200: #5a4419; --color-amber-300: #b7861f;
+  --color-amber-600: #fbbf24; --color-amber-700: #fcd34d; --color-amber-800: #fde68a; --color-amber-900: #fef3c7;
+  --color-emerald-50: #0f2a22; --color-emerald-100: #133a2e; --color-emerald-200: #1d5241; --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0;
+  --color-green-50: #10291b; --color-green-100: #143522; --color-green-200: #1e4c31; --color-green-700: #86efac;
+  --color-green-800: #bbf7d0; --color-green-900: #dcfce7;
+  --color-red-50: #2e1616; --color-red-100: #3d1b1b; --color-red-200: #5c2424; --color-red-600: #f87171;
+  --color-red-700: #fca5a5; --color-red-800: #fecaca;
+  --color-sky-100: #16293a;
+}
+.dark .card { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
+.dark .band { background-image: linear-gradient(160deg, #173b5c 0%, #1f4e79 100%); }
+
+/* Accessibility: a clear focus ring for keyboard users everywhere. */
+:focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
+.band :focus-visible { outline-color: #fff; }

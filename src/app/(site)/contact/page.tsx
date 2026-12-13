@@ -24,7 +24,7 @@ export default function Contact() {
             <a href={`mailto:${CONTACT.email}`} className="card block space-y-2 transition hover:-translate-y-0.5">
               <span className="grid size-12 place-items-center rounded-2xl bg-amber-100 text-2xl">✉️</span>
               <p className="font-display text-lg font-semibold">Email us</p>
-              <p className="text-sm font-semibold break-all text-brand-600">{CONTACT.email}</p>
+              <p className="text-sm font-semibold break-all text-brand-700">{CONTACT.email}</p>
             </a>
           )}
           {!hasAny && (

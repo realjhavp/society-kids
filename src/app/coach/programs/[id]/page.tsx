@@ -67,7 +67,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
       <nav className="sticky top-16 z-20 -mx-4 bg-cream/90 px-4 py-2 backdrop-blur" aria-label="Batch sections">
         <div className="grid grid-cols-3 gap-1 rounded-2xl bg-stone-200/70 p-1 text-sm font-semibold">
           {([["kids", `Kids · ${active.length}`], ["fees", gathering ? "Fees" : `Fees · ${paidCount}/${due.length}`], ["share", "Share"]] as const).map(([t, l]) => (
-            <Link key={t} href={tabHref(t)} scroll={false} aria-current={tab === t ? "page" : undefined} className={`rounded-xl px-2 py-2.5 text-center transition ${tab === t ? "bg-white text-brand-700 shadow-sm" : "text-stone-600"}`}>
+            <Link key={t} href={tabHref(t)} scroll={false} aria-current={tab === t ? "page" : undefined} className={`rounded-xl px-2 py-2.5 text-center transition ${tab === t ? "bg-surface text-brand-700 shadow-sm" : "text-stone-600"}`}>
               {l}
             </Link>
           ))}
@@ -103,7 +103,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
         <section className="grid gap-3 md:grid-cols-[1.2fr_1fr] md:items-start md:gap-6">
           <div className="space-y-2">
             <p className="text-sm font-semibold text-stone-500">Message for your society group</p>
-            <div className="rounded-3xl rounded-tl-md bg-[#dcf8c6] p-4 text-sm whitespace-pre-line text-stone-800 shadow-sm">{shareText}</div>
+            <div className="rounded-3xl rounded-tl-md bg-emerald-100 p-4 text-sm whitespace-pre-line text-stone-800 shadow-sm">{shareText}</div>
           </div>
           <div className="space-y-3 md:card md:sticky md:top-36">
             <p className="hidden font-display text-xl font-semibold md:block">Share it in one tap</p>
@@ -185,7 +185,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
                   <input type="hidden" name="enrollment_id" value={e.id} />
                   <input type="hidden" name="program_id" value={program.id} />
                   <input type="hidden" name="status" value="active" />
-                  <button className="text-brand-600">Restore</button>
+                  <button className="text-brand-700">Restore</button>
                 </form>
               </li>
             ))}
@@ -239,7 +239,7 @@ function KidRow({
             <input type="hidden" name="enrollment_id" value={e.id} />
             <input type="hidden" name="program_id" value={program.id} />
             <input type="hidden" name="status" value="cancelled" />
-            <button className="min-h-11 px-2 text-stone-400 hover:text-red-600" aria-label={`Remove ${e.child_name}`}>Remove</button>
+            <button className="min-h-11 px-2 text-stone-500 hover:text-red-600" aria-label={`Remove ${e.child_name}`}>Remove</button>
           </form>
         </div>
       </li>

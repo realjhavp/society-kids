@@ -25,7 +25,7 @@ export function PageHeader({
         </Link>
       )}
       <div className={`flex items-center gap-3 ${back ? "mt-1" : ""}`}>
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-2xl ring-1 ring-stone-200">{icon}</span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-surface text-2xl ring-1 ring-stone-200">{icon}</span>
         <div className="min-w-0">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h1 className="text-2xl leading-tight text-balance sm:text-3xl">{title}</h1>
