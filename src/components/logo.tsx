@@ -15,9 +15,9 @@ export function LogoMark({ className = "size-9" }: { className?: string }) {
 
 export function Logo({ href = "/", light = false }: { href?: string; light?: boolean }) {
   return (
-    <Link href={href} className="flex items-center gap-2" aria-label="Society Kids home">
-      <LogoMark className={`size-9 ${light ? "rounded-[10px] ring-2 ring-white/90" : ""}`} />
-      <span className={`font-display text-xl font-bold tracking-tight ${light ? "text-white" : "text-stone-900"}`}>
+    <Link href={href} className="flex min-w-0 items-center gap-2" aria-label="Society Kids home">
+      <LogoMark className={`size-9 shrink-0 ${light ? "rounded-[10px] ring-2 ring-white/90" : ""}`} />
+      <span className={`truncate font-display text-lg font-bold tracking-tight min-[380px]:text-xl ${light ? "text-white" : "text-stone-900"}`}>
         Society<span className={light ? "text-[#b8cfe6]" : "text-brand-500"}>Kids</span>
       </span>
     </Link>

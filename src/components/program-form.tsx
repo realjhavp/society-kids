@@ -91,8 +91,8 @@ export function ProgramForm({ action, program, defaultSociety = "" }: { action: 
       {/* 3. Fee */}
       <section className="card space-y-3">
         <Step n={3} title="What's the fee?" />
-        <div className="flex gap-2">
-          <div className="relative flex-1">
+        <div className="flex flex-wrap gap-2">
+          <div className="relative min-w-40 flex-1">
             <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 font-semibold text-stone-500">₹</span>
             <input id="fee_rupees" name="fee_rupees" type="number" inputMode="numeric" min={0} required aria-label="Fee in rupees" placeholder="1500" className="input pl-8 text-lg font-semibold" defaultValue={p?.fee_rupees ?? ""} />
           </div>

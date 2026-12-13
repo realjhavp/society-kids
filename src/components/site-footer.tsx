@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import { whatsappLink } from "@/lib/format";
 import { CONTACT, INFO_LINKS } from "@/lib/site";
 import { LogoMark } from "./logo";
@@ -42,7 +43,9 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-stone-200">
         <p className="mx-auto max-w-5xl px-4 py-4 text-xs text-stone-500">
-          © 2026 Society Kids · Made with in Bengaluru
+          © 2026 Society Kids · Made with{" "}
+          <Heart aria-label="love" role="img" className="inline size-4 fill-red-500 text-red-500 align-[-2px]" />{" "}
+          in Bengaluru
         </p>
       </div>
     </footer>

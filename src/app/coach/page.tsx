@@ -100,7 +100,7 @@ export default async function CoachHome() {
                 <Link href={`/coach/programs/${p.id}`} className="card flex h-full gap-3 p-4 transition hover:ring-stone-300 active:scale-[0.99] sm:gap-4 sm:p-5">
                   <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-stone-50 text-2xl ring-1 ring-stone-200">{activityEmoji(p.activity, p.title)}</span>
                   <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
                     <p className="leading-tight font-semibold">{p.title}</p>
                     <span className={`badge shrink-0 whitespace-nowrap ${isGathering(p) ? "bg-amber-100 text-amber-900" : p.is_open ? "bg-green-100 text-green-800" : "bg-stone-100 text-stone-600"}`}>
                       {isGathering(p) ? "Gathering" : p.is_open ? "Open" : "Closed"}

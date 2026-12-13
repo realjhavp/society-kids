@@ -232,7 +232,7 @@ function KidRow({
           </div>
           {isGathering(program) && <span className="badge shrink-0 bg-amber-100 text-amber-900">Interested</span>}
         </div>
-        <div className="flex items-center gap-2 text-sm">
+        <div className="flex flex-wrap items-center gap-2 text-sm">
           <a href={whatsappLink(hello, e.parent_phone)} target="_blank" rel="noreferrer" className="btn-secondary flex-1 px-3 py-2 whitespace-nowrap">WhatsApp</a>
           <a href={`tel:+91${e.parent_phone}`} className="btn-secondary flex-1 px-3 py-2 whitespace-nowrap">Call</a>
           <form action={setEnrollmentStatus}>

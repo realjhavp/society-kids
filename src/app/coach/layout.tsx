@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogOut } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { CoachBottomNav, CoachTopNav } from "@/components/coach-nav";
 import { INFO_LINKS } from "@/lib/site";
@@ -8,13 +9,16 @@ export default function CoachLayout({ children }: LayoutProps<"/coach">) {
   return (
     <>
       <header className="sticky top-0 z-30 band shadow-sm">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
           <Logo href="/coach" light />
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <CoachTopNav />
             <ThemeToggle />
             <form action="/auth/signout" method="post">
-              <button type="submit" className="rounded-xl px-3 py-2 text-sm font-bold text-white/85 hover:bg-white/10">Sign out</button>
+              <button type="submit" aria-label="Sign out" className="flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl px-2 text-sm font-bold text-white/85 hover:bg-white/10 sm:px-3">
+                <LogOut aria-hidden="true" className="size-5 sm:hidden" />
+                <span className="hidden sm:inline">Sign out</span>
+              </button>
             </form>
           </div>
         </div>

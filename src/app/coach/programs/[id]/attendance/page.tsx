@@ -30,9 +30,9 @@ export default async function AttendancePage({ params, searchParams }: PageProps
       <PageHeader icon="🙋" title="Attendance" back={{ href: `/coach/programs/${id}`, label: program.title }} subtitle={`${kids.length} kids · ${dateLabel(day)}`} />
 
       <form className="flex items-end gap-2">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <label className="label" htmlFor="day">Date</label>
-          <input id="day" name="day" type="date" defaultValue={day} className="input" />
+          <input id="day" name="day" type="date" defaultValue={day} className="input min-w-0" />
         </div>
         <button className="btn-secondary">Go</button>
       </form>

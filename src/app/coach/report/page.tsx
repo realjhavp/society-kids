@@ -45,7 +45,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/coach/rep
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Link href={`/coach/report?month=${addMonths(month, -1)}`} aria-label="Previous month" className="btn-secondary size-10 p-0"><ChevronLeft className="size-4" /></Link>
-            <p className="min-w-28 text-center font-semibold">{monthLabel(month)}</p>
+            <p className="px-1 text-center font-semibold whitespace-nowrap">{monthLabel(month)}</p>
             {next <= currentMonthIST() ? (
               <Link href={`/coach/report?month=${next}`} aria-label="Next month" className="btn-secondary size-10 p-0"><ChevronRight className="size-4" /></Link>
             ) : <span className="size-10" />}
@@ -77,7 +77,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/coach/rep
             <ul className="space-y-4">
               {r.byProgram.map((b) => (
                 <li key={b.program.id} className="space-y-1.5">
-                  <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
                     <span className="font-medium">{b.program.title} <span className="text-stone-500">· {b.kids} kids</span></span>
                     <span className="whitespace-nowrap"><b className="font-semibold">{rupees(b.collected)}</b> <span className="text-stone-500">of {rupees(b.expected)}</span></span>
                   </div>
