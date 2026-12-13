@@ -1,5 +1,5 @@
 // A short CSS-only confetti burst. Decorative; hidden from screen readers and reduced-motion users.
-const COLORS = ["#368727", "#fcd34d", "#f97316", "#0e67a9", "#ec4899", "#4b9a37"];
+const COLORS = ["var(--color-brand-600)", "#fcd34d", "#f97316", "var(--color-link)", "#ec4899", "var(--color-brand-500)"];
 
 export function Confetti() {
   return (

@@ -1,12 +1,12 @@
 // Decorative illustration: apartment towers, trees and a play area. Purely visual.
 export function SocietyScene({ className = "" }: { className?: string }) {
   const towers = [
-    { x: 40, w: 90, h: 170, c: "#c3e1b6" },
-    { x: 140, w: 70, h: 230, c: "#9bcb87" },
-    { x: 220, w: 100, h: 190, c: "#e1f0da" },
-    { x: 560, w: 100, h: 210, c: "#c3e1b6" },
-    { x: 670, w: 80, h: 250, c: "#9bcb87" },
-    { x: 760, w: 90, h: 180, c: "#e1f0da" },
+    { x: 40, w: 90, h: 170, c: "var(--color-brand-200)" },
+    { x: 140, w: 70, h: 230, c: "var(--color-brand-300)" },
+    { x: 220, w: 100, h: 190, c: "var(--color-brand-100)" },
+    { x: 560, w: 100, h: 210, c: "var(--color-brand-200)" },
+    { x: 670, w: 80, h: 250, c: "var(--color-brand-300)" },
+    { x: 760, w: 90, h: 180, c: "var(--color-brand-100)" },
   ];
   const ground = 300;
   return (
@@ -35,15 +35,15 @@ export function SocietyScene({ className = "" }: { className?: string }) {
       {[350, 395, 510, 535].map((x, i) => (
         <g key={x}>
           <rect x={x - 3} y={ground - 30} width="6" height="30" fill="#7c5c3b" />
-          <circle cx={x} cy={ground - 42} r={i % 2 ? 18 : 22} fill={i % 2 ? "#4b9a37" : "#368727"} />
+          <circle cx={x} cy={ground - 42} r={i % 2 ? 18 : 22} fill={i % 2 ? "var(--color-brand-500)" : "var(--color-brand-600)"} />
         </g>
       ))}
       {/* slide and swing */}
-      <path d="M420 300 L440 240 L470 240 L500 300" fill="none" stroke="#0d6f3f" strokeWidth="5" strokeLinecap="round" />
-      <path d="M440 240 L432 300" stroke="#0d6f3f" strokeWidth="5" strokeLinecap="round" />
+      <path d="M420 300 L440 240 L470 240 L500 300" fill="none" stroke="var(--color-pine-700)" strokeWidth="5" strokeLinecap="round" />
+      <path d="M440 240 L432 300" stroke="var(--color-pine-700)" strokeWidth="5" strokeLinecap="round" />
       <path d="M470 240 Q490 270 500 300" fill="none" stroke="#f59e0b" strokeWidth="7" strokeLinecap="round" />
       {/* kids */}
-      <g fill="#0d6f3f">
+      <g fill="var(--color-pine-700)">
         <circle cx="455" cy="222" r="8" />
         <rect x="449" y="230" width="12" height="16" rx="5" />
       </g>
@@ -56,8 +56,8 @@ export function SocietyScene({ className = "" }: { className?: string }) {
         <rect x="535" y="273" width="10" height="15" rx="4" />
       </g>
       <circle cx="560" cy="290" r="9" fill="#fff" stroke="#1c1917" strokeWidth="2" />
-      <rect x="-3000" y={ground} width="6900" height="40" fill="#c3e1b6" />
-      <rect x="-3000" y={ground} width="6900" height="6" fill="#9bcb87" />
+      <rect x="-3000" y={ground} width="6900" height="40" fill="var(--color-brand-200)" />
+      <rect x="-3000" y={ground} width="6900" height="6" fill="var(--color-brand-300)" />
     </svg>
   );
 }

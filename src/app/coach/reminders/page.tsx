@@ -48,7 +48,7 @@ export default async function RemindersPage() {
         <section className="space-y-2">
           <h2 className="font-semibold">Parents say they&apos;ve paid ({toConfirm.length})</h2>
           <p className="text-sm text-stone-600">Check your UPI app, then confirm.</p>
-          <div className="grid gap-2 md:grid-cols-2 md:gap-3">
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
           {toConfirm.map((d) => (
             <DueRow key={`${d.enrollment.id}:${d.period}`} d={d}>
               <ConfirmButton d={d} />
@@ -82,7 +82,7 @@ export default async function RemindersPage() {
               ),
             }))}
           />
-          <div className="grid gap-2 pt-1 md:grid-cols-2 md:gap-3">
+          <div className="grid grid-cols-1 gap-2 pt-1 md:grid-cols-2 md:gap-3">
           {unpaid.map((d) => (
             <DueRow key={`${d.enrollment.id}:${d.period}`} d={d}>
               <a

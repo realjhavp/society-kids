@@ -80,7 +80,7 @@ export default async function CoachHome() {
           <SocietyScene className="mt-4 h-24 w-full" />
         </div>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
           {programs.map((p) => {
             const active = enrollments.filter((e) => e.program_id === p.id);
             const period = defaultPeriod(p.fee_period);

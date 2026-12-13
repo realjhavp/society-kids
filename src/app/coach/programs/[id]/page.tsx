@@ -156,7 +156,7 @@ export default async function ProgramPage({ params, searchParams }: PageProps<"/
             <Link href={tabHref("share")} className="btn-whatsapp w-full">💬 Share your link</Link>
           </div>
         )}
-        <ul className="grid gap-2 md:grid-cols-2 md:gap-3">
+        <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
           {active.map((e) => (
             <KidRow
               key={e.id}

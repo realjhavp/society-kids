@@ -44,7 +44,7 @@ export default async function AttendancePage({ params, searchParams }: PageProps
       ) : (
         <form action={saveAttendance.bind(null, id, day)} className="space-y-3">
           <p className="text-sm text-stone-600">Tick the kids who came{isMarked ? "" : ". Everyone starts ticked"}.</p>
-          <ul className="grid gap-2 md:grid-cols-2 md:gap-3">
+          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
             {kids.map((k) => (
               <li key={k.id}>
                 <input type="hidden" name="enrollment_id" value={k.id} />
